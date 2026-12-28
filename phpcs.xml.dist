@@ -15,7 +15,7 @@
 	<arg value="sp"/>
 
 	<config name="minimum_supported_wp_version" value="6.5"/>
-	<config name="text_domain" value="oli-ajax-search"/>
+	<config name="text_domain" value="oli-ajax-search-for-woocommerce"/>
 
 	<rule ref="WordPress">
 		<exclude name="WordPress.Files.FileName.NotHyphenatedLowerCase"/>

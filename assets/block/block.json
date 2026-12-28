@@ -6,7 +6,7 @@
 	"category": "woocommerce",
 	"icon": "search",
 	"description": "Live AJAX search bar for WooCommerce.",
-	"textdomain": "oli-ajax-search",
+	"textdomain": "oli-ajax-search-for-woocommerce",
 	"keywords": [ "search", "woocommerce", "ajax" ],
 	"attributes": {
 		"layout": {

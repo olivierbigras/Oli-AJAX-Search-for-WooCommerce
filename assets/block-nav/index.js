@@ -18,13 +18,13 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __('Search bar', 'oli-ajax-search') },
+						{ title: __('Search bar', 'oli-ajax-search-for-woocommerce') },
 						el(SelectControl, {
-							label: __('Layout', 'oli-ajax-search'),
+							label: __('Layout', 'oli-ajax-search-for-woocommerce'),
 							value: props.attributes.layout,
 							options: [
-								{ label: __('Search bar', 'oli-ajax-search'), value: 'classic' },
-								{ label: __('Search icon', 'oli-ajax-search'), value: 'icon' }
+								{ label: __('Search bar', 'oli-ajax-search-for-woocommerce'), value: 'classic' },
+								{ label: __('Search icon', 'oli-ajax-search-for-woocommerce'), value: 'icon' }
 							],
 							onChange: function (value) {
 								props.setAttributes({ layout: value });
@@ -32,7 +32,7 @@
 						})
 					)
 				),
-				el('p', null, __('Oli AJAX Search navigation item', 'oli-ajax-search'))
+				el('p', null, __('Oli AJAX Search navigation item', 'oli-ajax-search-for-woocommerce'))
 			);
 		},
 		save: function () {

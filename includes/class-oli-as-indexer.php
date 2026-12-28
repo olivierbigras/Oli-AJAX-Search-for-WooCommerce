@@ -89,7 +89,7 @@ class Oli_AS_Indexer {
 				'total'     => $total,
 				'started'   => time(),
 				'updated'   => time(),
-				'message'   => __( 'Indexing started.', 'oli-ajax-search' ),
+				'message'   => __( 'Indexing started.', 'oli-ajax-search-for-woocommerce' ),
 			)
 		);
 
@@ -110,7 +110,7 @@ class Oli_AS_Indexer {
 		$offset = absint( $offset );
 
 		if ( function_exists( 'as_enqueue_async_action' ) ) {
-			as_enqueue_async_action( self::HOOK, array( $offset ), 'oli-ajax-search' );
+			as_enqueue_async_action( self::HOOK, array( $offset ), 'oli-ajax-search-for-woocommerce' );
 			return;
 		}
 
@@ -149,7 +149,7 @@ class Oli_AS_Indexer {
 					'processed' => $done,
 					'total'     => max( $total, $done ),
 					'updated'   => time(),
-					'message'   => __( 'Index is up to date.', 'oli-ajax-search' ),
+					'message'   => __( 'Index is up to date.', 'oli-ajax-search-for-woocommerce' ),
 				)
 			);
 			return;
@@ -163,7 +163,7 @@ class Oli_AS_Indexer {
 				'updated'   => time(),
 				'message'   => sprintf(
 					/* translators: 1: processed count, 2: total count */
-					__( 'Indexed %1$d of %2$d items.', 'oli-ajax-search' ),
+					__( 'Indexed %1$d of %2$d items.', 'oli-ajax-search-for-woocommerce' ),
 					$done,
 					$total
 				),
@@ -1052,7 +1052,7 @@ class Oli_AS_Indexer {
 				'total'     => $total,
 				'started'   => time(),
 				'updated'   => time(),
-				'message'   => __( 'Refreshing translations in the index.', 'oli-ajax-search' ),
+				'message'   => __( 'Refreshing translations in the index.', 'oli-ajax-search-for-woocommerce' ),
 			)
 		);
 		$this->queue_batch( 0 );

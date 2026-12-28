@@ -85,13 +85,13 @@ class Oli_AS_Shortcode {
 		?>
 		<div class="oli-as-root oli-as-layout-<?php echo esc_attr( $layout ); ?> oli-as-style-<?php echo esc_attr( $style ); ?>" data-oli-as-root="1" data-layout="<?php echo esc_attr( $layout ); ?>" data-style="<?php echo esc_attr( $style ); ?>">
 			<?php if ( $icon_layout ) : ?>
-				<button type="button" class="oli-as-icon-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $uid ); ?>-panel" aria-label="<?php esc_attr_e( 'Open search bar', 'oli-ajax-search' ); ?>">
-					<span class="screen-reader-text"><?php esc_html_e( 'Open search', 'oli-ajax-search' ); ?></span>
+				<button type="button" class="oli-as-icon-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $uid ); ?>-panel" aria-label="<?php esc_attr_e( 'Open search bar', 'oli-ajax-search-for-woocommerce' ); ?>">
+					<span class="screen-reader-text"><?php esc_html_e( 'Open search', 'oli-ajax-search-for-woocommerce' ); ?></span>
 					<span class="oli-as-icon" aria-hidden="true"></span>
 				</button>
 			<?php endif; ?>
 			<form id="<?php echo esc_attr( $uid ); ?>-panel" class="oli-as-form" role="search" method="get" action="<?php echo esc_url( $action ); ?>">
-				<label class="screen-reader-text" for="<?php echo esc_attr( $uid ); ?>-input"><?php esc_html_e( 'Products search', 'oli-ajax-search' ); ?></label>
+				<label class="screen-reader-text" for="<?php echo esc_attr( $uid ); ?>-input"><?php esc_html_e( 'Products search', 'oli-ajax-search-for-woocommerce' ); ?></label>
 				<?php if ( ! $show_submit ) : ?>
 					<span class="oli-as-inline-icon" aria-hidden="true"></span>
 				<?php endif; ?>
@@ -121,7 +121,7 @@ class Oli_AS_Shortcode {
 						<?php if ( '' !== $submit_text ) : ?>
 							<?php echo esc_html( $submit_text ); ?>
 						<?php else : ?>
-							<span class="screen-reader-text"><?php esc_html_e( 'Search', 'oli-ajax-search' ); ?></span>
+							<span class="screen-reader-text"><?php esc_html_e( 'Search', 'oli-ajax-search-for-woocommerce' ); ?></span>
 							<span class="oli-as-icon" aria-hidden="true"></span>
 						<?php endif; ?>
 					</button>

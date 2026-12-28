@@ -183,7 +183,7 @@ class Oli_AS_Rest {
 	 */
 	public function run_suggest( $query, $lang ) {
 		if ( ! Oli_AS_Rate_Limit::allow( 'search' ) ) {
-			return new WP_Error( 'oli_as_rate_limited', __( 'Too many search requests. Please wait a moment.', 'oli-ajax-search' ), 429 );
+			return new WP_Error( 'oli_as_rate_limited', __( 'Too many search requests. Please wait a moment.', 'oli-ajax-search-for-woocommerce' ), 429 );
 		}
 
 		$min = (int) Oli_AS_Settings::get( 'min_chars', 3 );

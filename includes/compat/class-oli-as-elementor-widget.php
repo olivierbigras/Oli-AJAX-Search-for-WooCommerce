@@ -37,7 +37,7 @@ class Oli_AS_Elementor_Widget extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Oli AJAX Search', 'oli-ajax-search' );
+		return __( 'Oli AJAX Search', 'oli-ajax-search-for-woocommerce' );
 	}
 
 	/**
@@ -84,21 +84,21 @@ class Oli_AS_Elementor_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'content_section',
 			array(
-				'label' => __( 'Search bar', 'oli-ajax-search' ),
+				'label' => __( 'Search bar', 'oli-ajax-search-for-woocommerce' ),
 			)
 		);
 
 		$this->add_control(
 			'layout',
 			array(
-				'label'   => __( 'Layout', 'oli-ajax-search' ),
+				'label'   => __( 'Layout', 'oli-ajax-search-for-woocommerce' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'classic',
 				'options' => array(
-					'classic'           => __( 'Search bar', 'oli-ajax-search' ),
-					'icon'              => __( 'Search icon', 'oli-ajax-search' ),
-					'icon-flexible'     => __( 'Icon on mobile, search bar on desktop', 'oli-ajax-search' ),
-					'icon-flexible-inv' => __( 'Icon on desktop, search bar on mobile', 'oli-ajax-search' ),
+					'classic'           => __( 'Search bar', 'oli-ajax-search-for-woocommerce' ),
+					'icon'              => __( 'Search icon', 'oli-ajax-search-for-woocommerce' ),
+					'icon-flexible'     => __( 'Icon on mobile, search bar on desktop', 'oli-ajax-search-for-woocommerce' ),
+					'icon-flexible-inv' => __( 'Icon on desktop, search bar on mobile', 'oli-ajax-search-for-woocommerce' ),
 				),
 			)
 		);

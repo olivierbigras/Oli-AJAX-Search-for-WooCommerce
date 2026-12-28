@@ -69,7 +69,7 @@ class Oli_AS_Install {
 		wp_clear_scheduled_hook( 'oli_as_cron_maintenance' );
 		wp_clear_scheduled_hook( 'oli_as_index_batch' );
 		if ( function_exists( 'as_unschedule_all_actions' ) ) {
-			as_unschedule_all_actions( 'oli_as_index_batch', null, 'oli-ajax-search' );
+			as_unschedule_all_actions( 'oli_as_index_batch', null, 'oli-ajax-search-for-woocommerce' );
 		}
 		flush_rewrite_rules();
 	}

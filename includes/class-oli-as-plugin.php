@@ -51,7 +51,7 @@ class Oli_AS_Plugin {
 	 * @return void
 	 */
 	public function init() {
-		load_plugin_textdomain( 'oli-ajax-search', false, dirname( OLI_AS_BASENAME ) . '/languages' );
+		load_plugin_textdomain( 'oli-ajax-search-for-woocommerce', false, dirname( OLI_AS_BASENAME ) . '/languages' );
 
 		Oli_AS_Install::maybe_upgrade();
 
@@ -100,7 +100,7 @@ class Oli_AS_Plugin {
 	 */
 	public function action_links( $links ) {
 		$url     = admin_url( 'admin.php?page=oli-ajax-search' );
-		$links[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'oli-ajax-search' ) . '</a>';
+		$links[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'oli-ajax-search-for-woocommerce' ) . '</a>';
 		return $links;
 	}
 }
