@@ -273,12 +273,12 @@ foreach ( $map as $msgid => $msgstr ) {
 	$po .= 'msgstr "' . addcslashes( $msgstr, "\"\\\n" ) . "\"\n\n";
 }
 
-file_put_contents( dirname( __DIR__ ) . '/languages/oli-ajax-search-fr_CA.po', $po );
+file_put_contents( dirname( __DIR__ ) . '/languages/oli-ajax-search-for-woocommerce-fr_CA.po', $po );
 
 $pot = str_replace( 'Language: fr_CA', 'Language: ', $po );
 $pot = preg_replace( '/^msgstr ".*"$/m', 'msgstr ""', $pot );
 $pot = preg_replace( '/^msgstr ""\nmsgstr ""/m', "msgstr \"\"\n", $pot, 1 );
-file_put_contents( dirname( __DIR__ ) . '/languages/oli-ajax-search.pot', $po );
+file_put_contents( dirname( __DIR__ ) . '/languages/oli-ajax-search-for-woocommerce.pot', $po );
 
 echo 'Wrote fr_CA.po with ' . count( $map ) . " strings.\n";
 if ( $missing ) {

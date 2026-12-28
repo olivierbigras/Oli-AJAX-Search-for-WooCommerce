@@ -3,14 +3,14 @@
  * Plugin Name:       Oli AJAX Search for WooCommerce
  * Plugin URI:        https://github.com/olivierbigras/Oli-AJAX-Search-for-WooCommerce
  * Description:       Fast live AJAX search for WooCommerce with a custom index, typo tolerance, and multilingual support.
- * Version:           0.2.2
+ * Version:           0.2.3
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Olivier Bigras
  * Author URI:        https://olivierbigras.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       oli-ajax-search
+ * Text Domain:       oli-ajax-search-for-woocommerce
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
  * WC requires at least: 9.0
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OLI_AS_VERSION', '0.2.2' );
+define( 'OLI_AS_VERSION', '0.2.3' );
 define( 'OLI_AS_FILE', __FILE__ );
 define( 'OLI_AS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OLI_AS_URL', plugin_dir_url( __FILE__ ) );
@@ -76,7 +76,7 @@ function oli_as_missing_woocommerce_notice() {
 	}
 
 	echo '<div class="notice notice-error"><p>';
-	echo esc_html__( 'Oli AJAX Search for WooCommerce requires WooCommerce to be installed and active.', 'oli-ajax-search' );
+	echo esc_html__( 'Oli AJAX Search for WooCommerce requires WooCommerce to be installed and active.', 'oli-ajax-search-for-woocommerce' );
 	echo '</p></div>';
 }
 

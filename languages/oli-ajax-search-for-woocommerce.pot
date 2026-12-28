@@ -1,0 +1,1058 @@
+# Copyright (C) 2026 Olivier Bigras
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Oli AJAX Search for WooCommerce 0.2.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/oli-ajax-search-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-28T00:42:18+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: oli-ajax-search-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: oli-ajax-search.php
+#: includes/admin/class-oli-as-admin.php:168
+msgid "Oli AJAX Search for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: oli-ajax-search.php
+msgid "https://github.com/olivierbigras/Oli-AJAX-Search-for-WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: oli-ajax-search.php
+msgid "Fast live AJAX search for WooCommerce with a custom index, typo tolerance, and multilingual support."
+msgstr ""
+
+#. Author of the plugin
+#: oli-ajax-search.php
+msgid "Olivier Bigras"
+msgstr ""
+
+#. Author URI of the plugin
+#: oli-ajax-search.php
+msgid "https://olivierbigras.com/"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:62
+#: includes/admin/class-oli-as-admin.php:63
+#: includes/class-oli-as-menu.php:93
+#: includes/compat/class-oli-as-elementor-widget.php:40
+msgid "Oli AJAX Search"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:107
+msgid "Oli AJAX Search — critical searches"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:122
+#: includes/admin/class-oli-as-admin.php:755
+msgid "No data yet."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:146
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:151
+msgid "Starting"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:152
+#: includes/admin/class-oli-as-admin.php:342
+#: includes/class-oli-as-widget.php:86
+#: includes/compat/class-oli-as-elementor-widget.php:87
+#: includes/compat/class-oli-as-elementor-widget.php:98
+#: assets/block-nav/index.js:21
+#: assets/block-nav/index.js:26
+#: assets/block/index.js:30
+msgid "Search bar"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:153
+msgid "Autocomplete"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:154
+msgid "Search config"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:155
+msgid "Analytics"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:156
+msgid "Indexer"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:157
+#: includes/admin/class-oli-as-admin.php:722
+msgid "Troubleshooting"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:172
+msgid "Show advanced settings"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:177
+msgid "Live preview"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:242
+msgid "Replace the search bars"
+msgstr ""
+
+#. translators: %s: current theme name
+#: includes/admin/class-oli-as-admin.php:248
+#, php-format
+msgid "You are using the %s theme. We support common WooCommerce themes so you can easily replace all default search bars."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:255
+msgid "Search bars"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:255
+msgid "Replace them"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:257
+msgid "How to add search bar in your theme?"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:259
+msgid "How to add?"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:260
+msgid "There are five easy ways to display the search bar in your theme:"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:262
+msgid "As a menu item — go to the Menu Screen and add the menu item “Oli AJAX Search bar”. Done!"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:263
+msgid "As a block — insert the Oli AJAX Search block in the editor."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:264
+msgid "Using a shortcode — <code>[oli_search]</code>"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:265
+msgid "As a widget — go to the Widgets Screen and choose “Oli AJAX Search bar”."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:266
+msgid "Using PHP — <code>echo do_shortcode('[oli_search]');</code>"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:269
+msgid "Elementor is active: you can also add the “Oli AJAX Search” widget."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:287
+#: includes/admin/class-oli-as-admin.php:401
+msgid "Basic"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:290
+msgid "Minimum characters"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:293
+msgid "Min characters to show autocomplete"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:297
+msgid "Max form width"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:300
+msgid "px. To set 100% width leave blank"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:303
+msgid "Show submit button"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:305
+msgid "Label"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:308
+msgid "To display the magnifier icon leave this field empty."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:312
+msgid "Background color"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:316
+#: includes/admin/class-oli-as-admin.php:455
+msgid "Text color"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:316
+#: includes/admin/class-oli-as-admin.php:358
+msgid "Search icon color"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:320
+#: includes/class-oli-as-widget.php:93
+msgid "Search input placeholder"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:325
+msgid "Appearance"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:328
+msgid "Style"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:331
+msgid "Oval"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:332
+msgid "Oval (compact version)"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:333
+msgid "Rectangle"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:335
+msgid "Oli provides two different styles of search bars: Rectangle and Oval. Rectangle has a rectangular shape while Oval is a bean-shaped bar with curvy and smooth edges."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:339
+#: includes/class-oli-as-widget.php:84
+#: includes/compat/class-oli-as-elementor-widget.php:94
+#: assets/block-nav/index.js:23
+#: assets/block/index.js:27
+msgid "Layout"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:343
+#: includes/class-oli-as-widget.php:87
+#: includes/compat/class-oli-as-elementor-widget.php:99
+#: assets/block-nav/index.js:27
+#: assets/block/index.js:31
+msgid "Search icon"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:344
+#: includes/class-oli-as-widget.php:88
+#: includes/compat/class-oli-as-elementor-widget.php:100
+#: assets/block/index.js:32
+msgid "Icon on mobile, search bar on desktop"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:345
+#: includes/class-oli-as-widget.php:89
+#: includes/compat/class-oli-as-elementor-widget.php:101
+#: assets/block/index.js:33
+msgid "Icon on desktop, search bar on mobile"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:347
+msgid "Oli AJAX Search might be displayed as a search bar, icon, or mixed of them."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:351
+#: includes/admin/class-oli-as-admin.php:363
+msgid "Breakpoint"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:354
+#: includes/admin/class-oli-as-admin.php:366
+msgid "px"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:361
+msgid "Overlay on mobile"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:361
+msgid "The search will open as an overlay on mobile"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:361
+msgid "Covers anything that is displayed on the screen and simplifies the view to search bar + results."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:369
+msgid "Darkened background"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:369
+msgid "Darkening the page background while autocomplete is active gives it stronger emphasis, minimizing elements (e.g., ads, carousels, and other page content) that could distract users from considering autocomplete suggestions."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:372
+msgid "Other colors"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:374
+msgid "Search bar underlay"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:375
+msgid "Search input background"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:376
+msgid "Search input text"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:377
+msgid "Search input border"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:380
+msgid "Preloader"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:382
+msgid "Show preloader"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:384
+msgid "Upload preloader image"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:404
+msgid "Limit"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:407
+msgid "maximum number of suggestions"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:411
+msgctxt "admin"
+msgid "No results label"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:414
+msgid "The following HTML tags are allowed:<br /> <code>h1-h6,p,ul,ol,li,b,em,br,div,span,a</code>."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:419
+#: includes/class-oli-as-assets.php:155
+msgid "Products"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:421
+msgid "Show product image"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:422
+msgid "Show price"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:423
+msgid "Show product description"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:424
+msgid "Show SKU"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:425
+msgid "Show stock status"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:426
+msgid "Show sale badge"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:427
+msgid "Show featured badge"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:429
+msgid "More results label"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:434
+msgid "Non-products in autocomplete"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:436
+msgid "Show categories"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:437
+msgid "show images"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:438
+msgid "Show tags"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:439
+msgid "Show brands"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:440
+msgid "Show posts"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:441
+msgid "Show pages"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:444
+msgid "Extra views"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:446
+msgid "Show Details Panel"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:446
+msgid "The Details Panel is an additional container for extended information. The details change dynamically when the cursor hovers over one of the suggestions."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:447
+msgid "Show add to cart in the details panel"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:448
+msgid "User search history"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:448
+msgid "The current search history is presented when the user clicked/taped on the search bar, but hasn't yet typed the query. The history includes the last searched products and phrases."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:451
+msgid "Suggestions colors"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:453
+msgid "Suggestion background"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:454
+msgid "Suggestion selected"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:456
+msgid "Highlight color"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:457
+msgid "Border color"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:472
+msgid "Products search scope"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:474
+msgid "Search in description"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:475
+msgid "Search in short description"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:476
+msgid "Search in SKU"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:476
+msgid "searching also in variable products SKU"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:476
+msgid "In the autocomplete results, a variation may appear when there's an exact SKU match."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:477
+msgid "Search in GUID"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:477
+msgid "searching also in variable products GUID"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:477
+msgid "Make your products searchable by their Global Unique Identifier (GTIN, UPC, EAN or ISBN). In the autocomplete results, a variation may appear when there's an exact GUID match."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:478
+msgid "Search in attributes"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:479
+msgid "Search in categories"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:480
+msgid "Search in tags"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:481
+msgid "Search in taxonomies"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:482
+msgid "Search in custom fields"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:482
+msgid "select the custom fields you want to add to the search scope"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:482
+msgid "Make your custom fields searchable from our search bar."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:484
+msgid "Custom field keys"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:487
+msgid "Exclude “out of stock” products"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:490
+msgid "Fuzziness"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:493
+msgid "Fuzzy matching"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:496
+msgid "-- Disabled"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:497
+msgid "Soft"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:498
+msgid "Normal"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:499
+msgid "Hard"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:502
+msgid "Increases sales conversions."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:503
+msgid "Returns suggestions based on likely relevance, even though a search keyword may not exactly match. E.g if you type “ipho<b>m</b>e” you get the same results as for “iphone”."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:509
+#: includes/admin/class-oli-as-admin.php:512
+msgid "Synonyms"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:515
+msgid "Synonyms should be separated by a comma. Each new synonyms group is entered in a new line. You can use a phrase instead of a single word. <br /> <br />Sample list:<br /> <br /><span>sofa, couch, davenport, divan, settee<br />big, grand, great, large, outsize</span>"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:519
+msgid "Stopwords"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:522
+msgid "Optional. Words removed from queries and the index. Comma-separated."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:527
+msgid "Exclude/include products"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:530
+msgid "Filtering mode"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:533
+msgid "Exclude"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:534
+msgid "Include"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:536
+msgid "Exclude the product group from the search results or allow search only among the indicated product group."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:540
+msgid "Filters"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:542
+msgid "Filters that specify the product group and taxonomy that will be affected by the above mode"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:544
+msgid "Product IDs"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:549
+msgid "Category IDs"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:553
+msgid "On sale"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:554
+#: includes/class-oli-as-assets.php:172
+msgid "Featured"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:558
+msgid "Relevance weights"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:562
+#: includes/class-oli-as-widget.php:80
+msgid "Title"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:563
+#: includes/class-oli-as-assets.php:164
+msgid "SKU"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:564
+msgid "Excerpt"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:565
+msgid "Content"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:566
+#: includes/class-oli-as-assets.php:159
+msgid "Attributes"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:567
+msgid "Custom fields"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:568
+msgid "Taxonomies"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:583
+msgid "Brand taxonomies"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:586
+msgid "Use the same relevance on the WooCommerce results page"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:587
+msgid "Index posts"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:588
+msgid "Index pages"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:603
+msgid "Search Analytics"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:605
+msgid "Enable search analytics"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:605
+msgid "Search analytics system helps to eliminate search phrases that don’t return any results."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:606
+msgid "Show widget with critical searches in Dashboard"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:621
+msgid "Speed up search!"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:622
+msgid "Scheduling indexing"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:624
+msgid "Enable Scheduler"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:624
+msgid "In most cases, you don't need to use the scheduler because the search index updates when you edit products. If you use import tools or custom code to refresh prices or bulk add/edit products, the indexing scheduler will be helpful."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:626
+msgid "Interval"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:629
+msgid "daily"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:630
+msgid "weekly"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:635
+msgid "Schedule time"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:661
+msgid "Index status"
+msgstr ""
+
+#. translators: 1: document count, 2: language list
+#: includes/admin/class-oli-as-admin.php:667
+#, php-format
+msgid "Indexed 100%, %1$d products. Languages: %2$s."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:673
+msgid "All product changes will be re-indexed automatically."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:675
+msgid "Status:"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:684
+msgid "Rebuild index"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:701
+msgid "Queries are stored on this site only. Nothing is sent to remote services."
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:703
+msgid "Clear analytics"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:704
+msgid "Export CSV"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:706
+msgid "Top queries"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:708
+msgid "Queries with no results"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:724
+msgid "Check"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:725
+msgid "Status"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:726
+msgid "Details"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:731
+msgid "OK"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:731
+msgid "Attention"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:748
+msgid "Query"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:749
+msgid "Language"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:750
+msgid "Hits"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:751
+msgid "Last results"
+msgstr ""
+
+#: includes/admin/class-oli-as-admin.php:752
+msgid "Last hit"
+msgstr ""
+
+#: includes/class-oli-as-ajax.php:88
+msgid "You are not allowed to rebuild the index."
+msgstr ""
+
+#: includes/class-oli-as-ajax.php:106
+msgid "You are not allowed to view the index."
+msgstr ""
+
+#: includes/class-oli-as-ajax.php:125
+msgid "You are not allowed to clear analytics."
+msgstr ""
+
+#: includes/class-oli-as-ajax.php:129
+msgid "Analytics cleared."
+msgstr ""
+
+#: includes/class-oli-as-ajax.php:143
+msgid "You are not allowed to change this setting."
+msgstr ""
+
+#: includes/class-oli-as-ajax.php:164
+msgid "You are not allowed to export analytics."
+msgstr ""
+
+#: includes/class-oli-as-ajax.php:178
+msgid "Unable to write the CSV file."
+msgstr ""
+
+#: includes/class-oli-as-assets.php:156
+msgid "Categories"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:157
+msgid "Tags"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:158
+msgid "Brands"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:160
+msgid "Posts"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:161
+msgid "Pages"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:162
+#: includes/class-oli-as-settings.php:72
+msgid "See all products..."
+msgstr ""
+
+#: includes/class-oli-as-assets.php:163
+#: includes/class-oli-as-settings.php:64
+msgid "No results"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:165
+msgid "In stock"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:166
+msgid "Out of stock"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:167
+msgid "Add to cart"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:168
+msgid "Recent searches"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:169
+msgid "Close search"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:170
+#: includes/class-oli-as-menu.php:78
+#: includes/class-oli-as-settings.php:46
+#: includes/class-oli-as-shortcode.php:124
+msgid "Search"
+msgstr ""
+
+#: includes/class-oli-as-assets.php:171
+msgid "Sale"
+msgstr ""
+
+#: includes/class-oli-as-indexer.php:92
+msgid "Indexing started."
+msgstr ""
+
+#: includes/class-oli-as-indexer.php:152
+msgid "Index is up to date."
+msgstr ""
+
+#. translators: 1: processed count, 2: total count
+#: includes/class-oli-as-indexer.php:166
+#, php-format
+msgid "Indexed %1$d of %2$d items."
+msgstr ""
+
+#: includes/class-oli-as-indexer.php:1055
+msgid "Refreshing translations in the index."
+msgstr ""
+
+#: includes/class-oli-as-menu.php:112
+msgid "Add a live search field to this menu."
+msgstr ""
+
+#: includes/class-oli-as-menu.php:115
+msgid "Add to Menu"
+msgstr ""
+
+#: includes/class-oli-as-plugin.php:103
+msgid "Settings"
+msgstr ""
+
+#: includes/class-oli-as-rest.php:186
+msgid "Too many search requests. Please wait a moment."
+msgstr ""
+
+#: includes/class-oli-as-settings.php:49
+msgid "Search for products..."
+msgstr ""
+
+#: includes/class-oli-as-shortcode.php:88
+msgid "Open search bar"
+msgstr ""
+
+#: includes/class-oli-as-shortcode.php:89
+msgid "Open search"
+msgstr ""
+
+#: includes/class-oli-as-shortcode.php:94
+msgid "Products search"
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:70
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:72
+msgid "Active"
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:72
+msgid "WooCommerce is required."
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:75
+msgid "Index tables"
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:77
+msgid "Present"
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:77
+msgid "Missing. Deactivate and reactivate the plugin."
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:80
+msgid "Indexed documents"
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:82
+msgid "The index is empty. Rebuild it from the Indexer tab."
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:85
+msgid "Indexer state"
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:90
+msgid "WP-Cron maintenance"
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:92
+msgid "Not scheduled."
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:95
+msgid "Search endpoint"
+msgstr ""
+
+#: includes/class-oli-as-troubleshooting.php:100
+msgid "PHP version"
+msgstr ""
+
+#: includes/class-oli-as-widget.php:25
+msgid "Oli AJAX Search bar"
+msgstr ""
+
+#: includes/class-oli-as-widget.php:27
+msgid "Live AJAX product search bar."
+msgstr ""
+
+#: oli-ajax-search.php:79
+msgid "Oli AJAX Search for WooCommerce requires WooCommerce to be installed and active."
+msgstr ""
+
+#: assets/block-nav/index.js:35
+msgid "Oli AJAX Search navigation item"
+msgstr ""
+
+#: assets/block/index.js:25
+msgid "Search form"
+msgstr ""
+
+#: assets/block/index.js:40
+msgid "Placeholder"
+msgstr ""
+
+#: assets/block/index.js:48
+msgid "Oli AJAX Search form"
+msgstr ""
+
+#: assets/block-nav/block.json
+msgctxt "block title"
+msgid "Oli AJAX Search navigation item"
+msgstr ""
+
+#: assets/block-nav/block.json
+msgctxt "block description"
+msgid "Search bar for the navigation block."
+msgstr ""
+
+#: assets/block/block.json
+msgctxt "block title"
+msgid "Oli AJAX Search"
+msgstr ""
+
+#: assets/block/block.json
+msgctxt "block description"
+msgid "Live AJAX search bar for WooCommerce."
+msgstr ""
+
+#: assets/block/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr ""
+
+#: assets/block/block.json
+msgctxt "block keyword"
+msgid "woocommerce"
+msgstr ""
+
+#: assets/block/block.json
+msgctxt "block keyword"
+msgid "ajax"
+msgstr ""

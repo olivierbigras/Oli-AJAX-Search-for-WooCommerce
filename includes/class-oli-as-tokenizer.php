@@ -108,13 +108,8 @@ class Oli_AS_Tokenizer {
 	 * @return string
 	 */
 	public static function strip_accents( $text ) {
-		if ( function_exists( 'iconv' ) ) {
-			$transliterated = @iconv( 'UTF-8', 'ASCII//TRANSLIT//IGNORE', $text ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			if ( is_string( $transliterated ) && '' !== $transliterated ) {
-				$text = $transliterated;
-			}
-		}
-
+		// Map first: iconv //TRANSLIT depends on the server locale and can turn
+		// "é" into "'e" (for example under C.UTF-8), which splits words.
 		$map = array(
 			'À' => 'A',
 			'Á' => 'A',
@@ -176,7 +171,21 @@ class Oli_AS_Tokenizer {
 			'ß' => 'ss',
 		);
 
-		return strtr( $text, $map );
+		$text = strtr( $text, $map );
+
+		if ( function_exists( 'remove_accents' ) ) {
+			$text = remove_accents( $text );
+		} elseif ( class_exists( 'Normalizer' ) ) {
+			$decomposed = Normalizer::normalize( $text, Normalizer::FORM_D );
+			if ( is_string( $decomposed ) ) {
+				$stripped = preg_replace( '/\p{Mn}+/u', '', $decomposed );
+				if ( is_string( $stripped ) ) {
+					$text = $stripped;
+				}
+			}
+		}
+
+		return $text;
 	}
 
 	/**

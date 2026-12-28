@@ -152,24 +152,24 @@ class Oli_AS_Assets {
 				'layout'            => (string) $settings['layout'],
 				'style'             => (string) $settings['search_style'],
 				'i18n'              => array(
-					'products'   => __( 'Products', 'oli-ajax-search' ),
-					'categories' => __( 'Categories', 'oli-ajax-search' ),
-					'tags'       => __( 'Tags', 'oli-ajax-search' ),
-					'brands'     => __( 'Brands', 'oli-ajax-search' ),
-					'attributes' => __( 'Attributes', 'oli-ajax-search' ),
-					'posts'      => __( 'Posts', 'oli-ajax-search' ),
-					'pages'      => __( 'Pages', 'oli-ajax-search' ),
-					'seeAll'     => '' !== $see_all ? $see_all : __( 'See all products...', 'oli-ajax-search' ),
-					'noResults'  => '' !== $empty ? $empty : __( 'No results', 'oli-ajax-search' ),
-					'sku'        => __( 'SKU', 'oli-ajax-search' ),
-					'inStock'    => __( 'In stock', 'oli-ajax-search' ),
-					'outOfStock' => __( 'Out of stock', 'oli-ajax-search' ),
-					'addToCart'  => __( 'Add to cart', 'oli-ajax-search' ),
-					'recent'     => __( 'Recent searches', 'oli-ajax-search' ),
-					'close'      => __( 'Close search', 'oli-ajax-search' ),
-					'search'     => __( 'Search', 'oli-ajax-search' ),
-					'sale'       => __( 'Sale', 'oli-ajax-search' ),
-					'featured'   => __( 'Featured', 'oli-ajax-search' ),
+					'products'   => __( 'Products', 'oli-ajax-search-for-woocommerce' ),
+					'categories' => __( 'Categories', 'oli-ajax-search-for-woocommerce' ),
+					'tags'       => __( 'Tags', 'oli-ajax-search-for-woocommerce' ),
+					'brands'     => __( 'Brands', 'oli-ajax-search-for-woocommerce' ),
+					'attributes' => __( 'Attributes', 'oli-ajax-search-for-woocommerce' ),
+					'posts'      => __( 'Posts', 'oli-ajax-search-for-woocommerce' ),
+					'pages'      => __( 'Pages', 'oli-ajax-search-for-woocommerce' ),
+					'seeAll'     => '' !== $see_all ? $see_all : __( 'See all products...', 'oli-ajax-search-for-woocommerce' ),
+					'noResults'  => '' !== $empty ? $empty : __( 'No results', 'oli-ajax-search-for-woocommerce' ),
+					'sku'        => __( 'SKU', 'oli-ajax-search-for-woocommerce' ),
+					'inStock'    => __( 'In stock', 'oli-ajax-search-for-woocommerce' ),
+					'outOfStock' => __( 'Out of stock', 'oli-ajax-search-for-woocommerce' ),
+					'addToCart'  => __( 'Add to cart', 'oli-ajax-search-for-woocommerce' ),
+					'recent'     => __( 'Recent searches', 'oli-ajax-search-for-woocommerce' ),
+					'close'      => __( 'Close search', 'oli-ajax-search-for-woocommerce' ),
+					'search'     => __( 'Search', 'oli-ajax-search-for-woocommerce' ),
+					'sale'       => __( 'Sale', 'oli-ajax-search-for-woocommerce' ),
+					'featured'   => __( 'Featured', 'oli-ajax-search-for-woocommerce' ),
 				),
 				'selectors'         => array(
 					'form.woocommerce-product-search',
@@ -294,7 +294,7 @@ class Oli_AS_Assets {
 	 * @return void
 	 */
 	public function enqueue_admin( $hook ) {
-		$is_settings = false !== strpos( $hook, 'oli-ajax-search' );
+		$is_settings = false !== strpos( $hook, 'oli-ajax-search-for-woocommerce' );
 		$is_preview  = $is_settings;
 
 		if ( ! $is_settings ) {

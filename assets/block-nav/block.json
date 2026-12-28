@@ -6,7 +6,7 @@
 	"category": "design",
 	"icon": "search",
 	"description": "Search bar for the navigation block.",
-	"textdomain": "oli-ajax-search",
+	"textdomain": "oli-ajax-search-for-woocommerce",
 	"parent": [ "core/navigation" ],
 	"attributes": {
 		"layout": {

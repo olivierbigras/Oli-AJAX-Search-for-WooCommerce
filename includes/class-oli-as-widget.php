@@ -22,9 +22,9 @@ class Oli_AS_Widget extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'oli_as_widget',
-			__( 'Oli AJAX Search bar', 'oli-ajax-search' ),
+			__( 'Oli AJAX Search bar', 'oli-ajax-search-for-woocommerce' ),
 			array(
-				'description' => __( 'Live AJAX product search bar.', 'oli-ajax-search' ),
+				'description' => __( 'Live AJAX product search bar.', 'oli-ajax-search-for-woocommerce' ),
 			)
 		);
 	}
@@ -77,20 +77,20 @@ class Oli_AS_Widget extends WP_Widget {
 		$placeholder = isset( $instance['placeholder'] ) ? $instance['placeholder'] : '';
 		?>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title', 'oli-ajax-search' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title', 'oli-ajax-search-for-woocommerce' ); ?></label>
 			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>" />
 		</p>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'layout' ) ); ?>"><?php esc_html_e( 'Layout', 'oli-ajax-search' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'layout' ) ); ?>"><?php esc_html_e( 'Layout', 'oli-ajax-search-for-woocommerce' ); ?></label>
 			<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'layout' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'layout' ) ); ?>">
-				<option value="classic" <?php selected( $layout, 'classic' ); ?>><?php esc_html_e( 'Search bar', 'oli-ajax-search' ); ?></option>
-				<option value="icon" <?php selected( $layout, 'icon' ); ?>><?php esc_html_e( 'Search icon', 'oli-ajax-search' ); ?></option>
-				<option value="icon-flexible" <?php selected( $layout, 'icon-flexible' ); ?>><?php esc_html_e( 'Icon on mobile, search bar on desktop', 'oli-ajax-search' ); ?></option>
-				<option value="icon-flexible-inv" <?php selected( $layout, 'icon-flexible-inv' ); ?>><?php esc_html_e( 'Icon on desktop, search bar on mobile', 'oli-ajax-search' ); ?></option>
+				<option value="classic" <?php selected( $layout, 'classic' ); ?>><?php esc_html_e( 'Search bar', 'oli-ajax-search-for-woocommerce' ); ?></option>
+				<option value="icon" <?php selected( $layout, 'icon' ); ?>><?php esc_html_e( 'Search icon', 'oli-ajax-search-for-woocommerce' ); ?></option>
+				<option value="icon-flexible" <?php selected( $layout, 'icon-flexible' ); ?>><?php esc_html_e( 'Icon on mobile, search bar on desktop', 'oli-ajax-search-for-woocommerce' ); ?></option>
+				<option value="icon-flexible-inv" <?php selected( $layout, 'icon-flexible-inv' ); ?>><?php esc_html_e( 'Icon on desktop, search bar on mobile', 'oli-ajax-search-for-woocommerce' ); ?></option>
 			</select>
 		</p>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'placeholder' ) ); ?>"><?php esc_html_e( 'Search input placeholder', 'oli-ajax-search' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'placeholder' ) ); ?>"><?php esc_html_e( 'Search input placeholder', 'oli-ajax-search-for-woocommerce' ); ?></label>
 			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'placeholder' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'placeholder' ) ); ?>" type="text" value="<?php echo esc_attr( $placeholder ); ?>" />
 		</p>
 		<?php

@@ -85,7 +85,7 @@ class Oli_AS_Ajax {
 		check_ajax_referer( 'oli_as_admin', 'nonce' );
 
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You are not allowed to rebuild the index.', 'oli-ajax-search' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to rebuild the index.', 'oli-ajax-search-for-woocommerce' ) ), 403 );
 		}
 
 		$status = Oli_AS_Indexer::instance()->start_rebuild();
@@ -103,7 +103,7 @@ class Oli_AS_Ajax {
 		check_ajax_referer( 'oli_as_admin', 'nonce' );
 
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You are not allowed to view the index.', 'oli-ajax-search' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to view the index.', 'oli-ajax-search-for-woocommerce' ) ), 403 );
 		}
 
 		$status                  = Oli_AS_Indexer::instance()->get_status();
@@ -122,11 +122,11 @@ class Oli_AS_Ajax {
 		check_ajax_referer( 'oli_as_admin', 'nonce' );
 
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You are not allowed to clear analytics.', 'oli-ajax-search' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to clear analytics.', 'oli-ajax-search-for-woocommerce' ) ), 403 );
 		}
 
 		Oli_AS_Analytics::instance()->clear();
-		wp_send_json_success( array( 'message' => __( 'Analytics cleared.', 'oli-ajax-search' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Analytics cleared.', 'oli-ajax-search-for-woocommerce' ) ) );
 	}
 
 	/**
@@ -140,7 +140,7 @@ class Oli_AS_Ajax {
 		check_ajax_referer( 'oli_as_admin', 'nonce' );
 
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You are not allowed to change this setting.', 'oli-ajax-search' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to change this setting.', 'oli-ajax-search-for-woocommerce' ) ), 403 );
 		}
 
 		$on                       = ! empty( $_POST['on'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -161,7 +161,7 @@ class Oli_AS_Ajax {
 	 */
 	public function export_analytics() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You are not allowed to export analytics.', 'oli-ajax-search' ) );
+			wp_die( esc_html__( 'You are not allowed to export analytics.', 'oli-ajax-search-for-woocommerce' ) );
 		}
 
 		check_admin_referer( 'oli_as_export_analytics' );
@@ -175,7 +175,7 @@ class Oli_AS_Ajax {
 
 		$out = fopen( 'php://output', 'w' );
 		if ( false === $out ) {
-			wp_die( esc_html__( 'Unable to write the CSV file.', 'oli-ajax-search' ) );
+			wp_die( esc_html__( 'Unable to write the CSV file.', 'oli-ajax-search-for-woocommerce' ) );
 		}
 
 		fputcsv( $out, array( 'query', 'language', 'hits', 'result_count', 'last_hit' ) );

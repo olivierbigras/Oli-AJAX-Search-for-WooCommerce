@@ -75,7 +75,7 @@ class Oli_AS_Menu {
 			'oli-as-nav-menu',
 			'oliAsNavMenu',
 			array(
-				'title' => __( 'Search', 'oli-ajax-search' ),
+				'title' => __( 'Search', 'oli-ajax-search-for-woocommerce' ),
 			)
 		);
 	}
@@ -90,7 +90,7 @@ class Oli_AS_Menu {
 	public function add_metabox() {
 		add_meta_box(
 			'oli-as-nav-menu',
-			__( 'Oli AJAX Search', 'oli-ajax-search' ),
+			__( 'Oli AJAX Search', 'oli-ajax-search-for-woocommerce' ),
 			array( $this, 'metabox' ),
 			'nav-menus',
 			'side',
@@ -109,10 +109,10 @@ class Oli_AS_Menu {
 		global $nav_menu_selected_id;
 		?>
 		<div id="oli-as-menu-item">
-			<p><?php esc_html_e( 'Add a live search field to this menu.', 'oli-ajax-search' ); ?></p>
+			<p><?php esc_html_e( 'Add a live search field to this menu.', 'oli-ajax-search-for-woocommerce' ); ?></p>
 			<p class="button-controls wp-clearfix">
 				<span class="add-to-menu">
-					<input type="submit"<?php wp_nav_menu_disabled_check( $nav_menu_selected_id ); ?> class="button submit-add-to-menu right" value="<?php esc_attr_e( 'Add to Menu', 'oli-ajax-search' ); ?>" name="add-oli-as-menu-item" id="submit-oli-as-menu-item" />
+					<input type="submit"<?php wp_nav_menu_disabled_check( $nav_menu_selected_id ); ?> class="button submit-add-to-menu right" value="<?php esc_attr_e( 'Add to Menu', 'oli-ajax-search-for-woocommerce' ); ?>" name="add-oli-as-menu-item" id="submit-oli-as-menu-item" />
 					<span class="spinner"></span>
 				</span>
 			</p>

@@ -67,37 +67,37 @@ class Oli_AS_Troubleshooting {
 
 		return array(
 			array(
-				'label'  => __( 'WooCommerce', 'oli-ajax-search' ),
+				'label'  => __( 'WooCommerce', 'oli-ajax-search-for-woocommerce' ),
 				'ok'     => class_exists( 'WooCommerce' ),
-				'detail' => class_exists( 'WooCommerce' ) ? __( 'Active', 'oli-ajax-search' ) : __( 'WooCommerce is required.', 'oli-ajax-search' ),
+				'detail' => class_exists( 'WooCommerce' ) ? __( 'Active', 'oli-ajax-search-for-woocommerce' ) : __( 'WooCommerce is required.', 'oli-ajax-search-for-woocommerce' ),
 			),
 			array(
-				'label'  => __( 'Index tables', 'oli-ajax-search' ),
+				'label'  => __( 'Index tables', 'oli-ajax-search-for-woocommerce' ),
 				'ok'     => (bool) $exists,
-				'detail' => $exists ? __( 'Present', 'oli-ajax-search' ) : __( 'Missing. Deactivate and reactivate the plugin.', 'oli-ajax-search' ),
+				'detail' => $exists ? __( 'Present', 'oli-ajax-search-for-woocommerce' ) : __( 'Missing. Deactivate and reactivate the plugin.', 'oli-ajax-search-for-woocommerce' ),
 			),
 			array(
-				'label'  => __( 'Indexed documents', 'oli-ajax-search' ),
+				'label'  => __( 'Indexed documents', 'oli-ajax-search-for-woocommerce' ),
 				'ok'     => $count > 0,
-				'detail' => $count > 0 ? (string) $count : __( 'The index is empty. Rebuild it from the Indexer tab.', 'oli-ajax-search' ),
+				'detail' => $count > 0 ? (string) $count : __( 'The index is empty. Rebuild it from the Indexer tab.', 'oli-ajax-search-for-woocommerce' ),
 			),
 			array(
-				'label'  => __( 'Indexer state', 'oli-ajax-search' ),
+				'label'  => __( 'Indexer state', 'oli-ajax-search-for-woocommerce' ),
 				'ok'     => ! in_array( $status['state'], array( 'error' ), true ),
 				'detail' => (string) $status['state'],
 			),
 			array(
-				'label'  => __( 'WP-Cron maintenance', 'oli-ajax-search' ),
+				'label'  => __( 'WP-Cron maintenance', 'oli-ajax-search-for-woocommerce' ),
 				'ok'     => (bool) $cron,
-				'detail' => $cron ? wp_date( 'Y-m-d H:i', (int) $cron ) : __( 'Not scheduled.', 'oli-ajax-search' ),
+				'detail' => $cron ? wp_date( 'Y-m-d H:i', (int) $cron ) : __( 'Not scheduled.', 'oli-ajax-search-for-woocommerce' ),
 			),
 			array(
-				'label'  => __( 'Search endpoint', 'oli-ajax-search' ),
+				'label'  => __( 'Search endpoint', 'oli-ajax-search-for-woocommerce' ),
 				'ok'     => true,
 				'detail' => home_url( '/oli-as/suggest' ),
 			),
 			array(
-				'label'  => __( 'PHP version', 'oli-ajax-search' ),
+				'label'  => __( 'PHP version', 'oli-ajax-search-for-woocommerce' ),
 				'ok'     => version_compare( PHP_VERSION, '7.4', '>=' ),
 				'detail' => PHP_VERSION,
 			),

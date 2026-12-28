@@ -1,74 +1,118 @@
 === Oli AJAX Search for WooCommerce ===
 Contributors: bigrat95
 Donate link: https://olivierbigras.com/
-Tags: woocommerce, ajax search, live search, product search, autocomplete
+Tags: woocommerce ajax search, live product search, instant search, sku search, predictive search
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 9.0
 WC tested up to: 11.2
 
-Fast live AJAX search for WooCommerce with a custom index, typo tolerance, and multilingual support.
+WooCommerce AJAX search with instant, predictive product suggestions, SKU search, typo tolerance, and multilingual support.
 
 == Description ==
 
-Oli AJAX Search for WooCommerce adds a live search bar with instant suggestions. It uses its own inverted index so large catalogs stay fast, and it indexes translated product titles and descriptions per language.
+**Oli AJAX Search for WooCommerce** adds a fast **WooCommerce AJAX search** bar to your store. As shoppers type, **live product search** suggestions appear instantly: products with image, price, SKU, and stock status, plus matching categories, tags, brands, posts, and pages.
 
-= Suggestions =
+Instead of running heavy database queries on every keystroke, the plugin builds its own inverted search index. **Instant search** stays quick on large catalogs, and results are ranked by relevance, with optional typo tolerance (fuzzy matching), synonyms, and stopwords.
 
-* Products with image, price, SKU, stock status, and short description
+= Why use a live product search? =
+
+* Shoppers find products faster, without waiting for a full page reload.
+* **Predictive search** suggestions guide visitors toward the right product, category, or brand.
+* **SKU search** helps B2B buyers and returning customers who know the exact product code.
+* Typo tolerance keeps results useful when a product name is misspelled.
+* Search analytics (stored locally) show what people look for and which searches return no results.
+
+= Live suggestions =
+
+* Products with image, price, SKU, stock status, short description, and sale or featured badges
 * Categories, tags, attributes, and brands
 * Posts and pages
-* A "See all results" link that uses the same relevance on the WooCommerce results page
-* Optional details panel on hover, including add to cart
+* Highlighted matching terms
+* A "See all results" link that keeps the same relevance order on the WooCommerce search results page
+* Optional details panel on hover, with add to cart
+* Recent searches stored in the visitor's browser
 * Full-screen overlay on mobile
 
 = Search scope =
 
-* Title, content, excerpt
+* Product title, content, and short description
 * SKU, including variation SKUs
-* Attributes, custom fields, and taxonomies
 * GTIN / UPC / EAN / ISBN
-* Fuzzy matching / typo tolerance
-* Synonyms, stopwords, and include/exclude filters
+* Attributes, categories, tags, brands, and custom fields
+* Fuzzy matching with off, soft, normal, and hard levels
+* Synonyms, stopwords, and include/exclude filters (product IDs, categories, on sale, featured)
+* Option to hide out-of-stock products
+* Adjustable relevance weights per field
 
-= Index =
+= Fast custom index =
 
-The plugin stores documents in its own database tables and builds them in background batches with Action Scheduler (when WooCommerce provides it) or WP-Cron. Product saves and stock changes update the index incrementally. A rebuild button with progress is available in WooCommerce → Oli AJAX Search.
+The plugin stores documents in its own database tables and builds them in background batches with Action Scheduler (when WooCommerce provides it) or WP-Cron. Product saves and stock changes update the index incrementally, and a scheduled rebuild (daily or weekly) keeps it fresh. A rebuild button with progress is available in WooCommerce → Oli AJAX Search. Repeated queries are served from a versioned cache.
 
-= Placement =
+= Place the search bar anywhere =
 
-* Shortcode: `[oli_search]`
+* Shortcode: `[oli_search]` or `[oli_ajax_search]`
 * Widget: Oli AJAX Search bar
 * Gutenberg blocks: search form and navigation item
 * Navigation menu item
 * Elementor widget
-* Optional replacement of theme and WooCommerce search forms
+* Optional replacement of the default search forms of popular themes (Storefront, Astra, Kadence, GeneratePress, OceanWP, Blocksy, and more)
 
-= Multilingual and prices =
+= Layouts and design =
 
-* TranslatePress, WPML, Polylang, and qTranslate-XT
-* Prices are rendered with WooCommerce price APIs so currency plugins can filter them
+* Four layouts: search bar, search icon, icon on mobile, icon on desktop
+* Oval, oval compact, and rectangle styles
+* Colors for the input, submit button, suggestions, hover, price, and highlighted terms
+* Minimum characters, debounce delay, and number of suggestions
 
-Search analytics are stored locally. The plugin does not phone home.
+= Multilingual and multi-currency =
+
+* TranslatePress, WPML, Polylang, and qTranslate-XT, with translated titles and descriptions indexed per language
+* Prices are rendered with the WooCommerce price APIs, so currency plugins can filter them
+* Compatible with WooCommerce High-Performance Order Storage (HPOS)
+
+= Privacy and performance =
+
+Search analytics are stored locally and can be exported as CSV. The plugin does not phone home, and scripts and styles load only on pages that display a search bar. The public suggestion endpoint is rate-limited per IP address, and private, draft, password-protected, and catalog-hidden products are never suggested.
 
 == Installation ==
 
-1. Upload the `oli-ajax-search` folder to `/wp-content/plugins/`, or install the zip from Plugins → Add New.
+1. Upload the `oli-ajax-search-for-woocommerce` folder to `/wp-content/plugins/`, or install the plugin from Plugins → Add New.
 2. Activate the plugin. WooCommerce 9.0 or newer is required.
 3. Go to WooCommerce → Oli AJAX Search and click Rebuild index.
 4. Add the shortcode, block, widget, or menu item, or enable theme form replacement.
 
 == Frequently Asked Questions ==
 
-= Does this replace the WooCommerce search results page? =
+= Does this plugin replace the default WooCommerce search? =
 
-Yes, when that option is enabled. Submitting the form or using "See all results" keeps the same relevance order.
+Yes, if you enable that option. You can replace the search forms of your theme, and submitting the form or clicking "See all results" opens the WooCommerce search results page with the same relevance order.
 
-= Are any data sent to remote servers? =
+= Can shoppers search by SKU? =
+
+Yes. Enable SKU search in WooCommerce → Oli AJAX Search → Search config. Variation SKUs are searched too, and GTIN / UPC / EAN / ISBN search is available as well.
+
+= Does the live search tolerate typos? =
+
+Yes. Fuzzy matching has four levels (off, soft, normal, hard), and you can add synonyms so that different words lead to the same products.
+
+= Does it work with large catalogs? =
+
+Yes. Suggestions come from a custom inverted index built in background batches, so each keystroke does not trigger a heavy product query.
+
+= Is it compatible with multilingual plugins? =
+
+Yes. TranslatePress, WPML, Polylang, and qTranslate-XT are supported, and the index stores translated product content per language.
+
+= Is it compatible with HPOS? =
+
+Yes. The plugin declares compatibility with WooCommerce High-Performance Order Storage (custom order tables).
+
+= Is any data sent to remote servers? =
 
 No, not by default. Analytics stay in your database. There are no tracking pixels and no plugin-initiated API calls. See **External services** below.
 
@@ -92,6 +136,11 @@ The plugin header and this readme link to https://olivierbigras.com/. Those link
 
 == Changelog ==
 
+= 0.2.3 =
+* WordPress.org preparation: text domain aligned with the plugin slug (oli-ajax-search-for-woocommerce), bundled fr_CA and fr_FR translations renamed accordingly.
+* Readme: Tested up to 7.2 and expanded description.
+* Fixed accent stripping that depended on the server locale (iconv transliteration could split accented words such as "été").
+
 = 0.2.2 =
 * Exclude development files from the distributable ZIP (.distignore / export-ignore).
 
@@ -112,6 +161,9 @@ The plugin header and this readme link to https://olivierbigras.com/. Those link
 * Initial release.
 
 == Upgrade Notice ==
+
+= 0.2.3 =
+WordPress.org preparation release. Settings and index data are unchanged.
 
 = 0.2.2 =
 Packaging-only release. Settings and index data are unchanged.
