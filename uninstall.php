@@ -28,6 +28,8 @@ delete_option( 'oli_as_cache_ver' );
 delete_option( 'oli_as_last_scheduled_rebuild' );
 delete_option( 'oli_as_data_version' );
 delete_option( 'oli_as_plugin_version' );
+delete_transient( 'oli_as_wpml_icl_table' );
+delete_transient( 'oli_as_wpml_keep_ids' );
 
 wp_clear_scheduled_hook( 'oli_as_cron_maintenance' );
 wp_clear_scheduled_hook( 'oli_as_index_batch' );

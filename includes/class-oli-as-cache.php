@@ -65,19 +65,33 @@ class Oli_AS_Cache {
 	public static function bump() {
 		$version = (int) get_option( self::VERSION_OPTION, 1 );
 		update_option( self::VERSION_OPTION, $version + 1, false );
+
+		if ( class_exists( 'Oli_AS_Compat_WPML' ) ) {
+			Oli_AS_Compat_WPML::flush_runtime_cache();
+		}
 	}
 
 	/**
-	 * Transient key for a query.
+	 * Builds the transient key for a query and resolved language.
+	 *
+	 * Query and language are hashed separately so values cannot collide
+	 * through a shared separator.
 	 *
 	 * @since 0.2.0
 	 *
 	 * @param string $query Query.
-	 * @param string $lang  Language.
+	 * @param string $lang  Language, resolved with from_request() when possible.
 	 * @return string
 	 */
-	protected static function key( $query, $lang ) {
-		$version = (int) get_option( self::VERSION_OPTION, 1 );
-		return 'oli_as_q_' . md5( strtolower( trim( $query ) ) . '|' . $lang . '|' . $version );
+	public static function key( $query, $lang ) {
+		if ( class_exists( 'Oli_AS_Language' ) ) {
+			$lang = Oli_AS_Language::instance()->from_request( $lang );
+		}
+
+		$version    = (int) get_option( self::VERSION_OPTION, 1 );
+		$query_hash = md5( strtolower( trim( (string) $query ) ) );
+		$lang_hash  = md5( (string) $lang );
+
+		return 'oli_as_q_' . $query_hash . '_' . $lang_hash . '_' . $version;
 	}
 }

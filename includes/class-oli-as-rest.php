@@ -186,11 +186,14 @@ class Oli_AS_Rest {
 			return new WP_Error( 'oli_as_rate_limited', __( 'Too many search requests. Please wait a moment.', 'oli-ajax-search' ), 429 );
 		}
 
+		$query = self::cap_query( $query );
+		$lang  = Oli_AS_Language::instance()->from_request( $lang );
+
 		$min = (int) Oli_AS_Settings::get( 'min_chars', 3 );
 		if ( mb_strlen( $query, 'UTF-8' ) < $min ) {
 			return array(
 				'query'       => $query,
-				'language'    => Oli_AS_Language::instance()->from_request( $lang ),
+				'language'    => $lang,
 				'groups'      => array(),
 				'total'       => 0,
 				'results_url' => '',
@@ -214,5 +217,29 @@ class Oli_AS_Rest {
 		Oli_AS_Cache::set( $query, $lang, $data );
 
 		return $data;
+	}
+
+	/**
+	 * Caps a public query to 100 characters and 8 words.
+	 *
+	 * @since 0.2.3
+	 *
+	 * @param string $query Raw query.
+	 * @return string
+	 */
+	public static function cap_query( $query ) {
+		$query = trim( (string) $query );
+		if ( function_exists( 'mb_substr' ) ) {
+			$query = mb_substr( $query, 0, 100, 'UTF-8' );
+		} else {
+			$query = substr( $query, 0, 100 );
+		}
+
+		$words = preg_split( '/\s+/u', $query, -1, PREG_SPLIT_NO_EMPTY );
+		if ( is_array( $words ) && count( $words ) > 8 ) {
+			$query = implode( ' ', array_slice( $words, 0, 8 ) );
+		}
+
+		return $query;
 	}
 }

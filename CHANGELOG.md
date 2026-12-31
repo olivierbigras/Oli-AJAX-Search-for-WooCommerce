@@ -7,6 +7,7 @@
 - M27 : les titres et extraits des suggestions décodent les entités HTML (`&#8211;`, `&#8221;`, `&#8243;`) après `wp_strip_all_tags`. Le JS continue d’échapper le texte avant de l’insérer. Le cache des suggestions est invalidé à l’activation et au changement de version.
 - M29 : le lien « Voir tous les produits » / « See all products » sort de la liste défilante et va dans un pied fixe sous `.oli-as-suggestions`.
 - WPML : avant la limite SQL, un groupe de traductions (`trid`, `post_product`) ne garde que la traduction publiée dans la langue demandée, sinon le plus petit ID. Un filet PHP dédoublonne aussi les réponses en cache. Sans WPML, aucun changement. L’index n’est pas modifié.
+- Sécurité : la clé de cache utilise la langue résolue par `from_request()` et hache `q` et `lang` séparément. `highlight()` surligne le texte brut, puis échappe chaque morceau. Les requêtes publiques sont plafonnées à 100 caractères et 8 mots. La détection de `icl_translations` et le regroupement WPML sont mémorisés (mémoire + transient 12 h), invalidés à l’activation et au changement de version.
 
 ## 0.2.2
 

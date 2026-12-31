@@ -59,6 +59,8 @@ class Oli_AS_Install {
 
 		if ( class_exists( 'Oli_AS_Cache' ) ) {
 			Oli_AS_Cache::bump();
+		} elseif ( class_exists( 'Oli_AS_Compat_WPML' ) ) {
+			Oli_AS_Compat_WPML::flush_runtime_cache();
 		}
 	}
 
@@ -229,6 +231,9 @@ class Oli_AS_Install {
 		}
 
 		Oli_AS_Cache::bump();
+		if ( class_exists( 'Oli_AS_Compat_WPML' ) ) {
+			Oli_AS_Compat_WPML::flush_runtime_cache();
+		}
 		update_option( 'oli_as_plugin_version', OLI_AS_VERSION, false );
 	}
 

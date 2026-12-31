@@ -29,6 +29,30 @@ class Oli_AS_Compat_WPML {
 	}
 
 	/**
+	 * In-request memo for translations table detection.
+	 *
+	 * @since 0.2.3
+	 * @var bool|null
+	 */
+	protected static $table_exists = null;
+
+	/**
+	 * In-request memo for keep-id maps, keyed by language signature.
+	 *
+	 * @since 0.2.3
+	 * @var array<string, array<int, int>>
+	 */
+	protected static $keep_ids = array();
+
+	/**
+	 * Transient name for translations table detection.
+	 *
+	 * @since 0.2.3
+	 * @var string
+	 */
+	const TABLE_TRANSIENT = 'oli_as_wpml_icl_table';
+
+	/**
 	 * WPML translations table name.
 	 *
 	 * @since 0.2.3
@@ -54,11 +78,98 @@ class Oli_AS_Compat_WPML {
 			return false;
 		}
 
+		if ( null !== self::$table_exists ) {
+			return self::$table_exists;
+		}
+
+		$cached = get_transient( self::TABLE_TRANSIENT );
+		if ( '1' === $cached || '0' === $cached ) {
+			self::$table_exists = ( '1' === $cached );
+			return self::$table_exists;
+		}
+
 		$table = self::translations_table();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$found = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
+		$found  = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
+		$exists = is_string( $found ) && strtolower( $found ) === strtolower( $table );
 
-		return is_string( $found ) && strtolower( $found ) === strtolower( $table );
+		self::$table_exists = $exists;
+		set_transient( self::TABLE_TRANSIENT, $exists ? '1' : '0', 12 * HOUR_IN_SECONDS );
+
+		return $exists;
+	}
+
+	/**
+	 * Clears memoized WPML table detection and keep-id maps.
+	 *
+	 * @since 0.2.3
+	 *
+	 * @return void
+	 */
+	public static function flush_runtime_cache() {
+		self::$table_exists = null;
+		self::$keep_ids     = array();
+		delete_transient( self::TABLE_TRANSIENT );
+		delete_transient( 'oli_as_wpml_keep_ids' );
+	}
+
+	/**
+	 * Product IDs that should be kept for the requested language.
+	 *
+	 * The icl_translations grouping is computed once and reused until the
+	 * suggestion cache is bumped.
+	 *
+	 * @since 0.2.3
+	 *
+	 * @param string $lang Requested language.
+	 * @return array<int, int>
+	 */
+	public static function keep_product_ids( $lang ) {
+		global $wpdb;
+
+		$langs = self::language_codes( $lang );
+		$sig   = implode( ',', $langs );
+
+		if ( isset( self::$keep_ids[ $sig ] ) ) {
+			return self::$keep_ids[ $sig ];
+		}
+
+		$cached = get_transient( 'oli_as_wpml_keep_ids' );
+		if ( is_array( $cached ) && isset( $cached[ $sig ] ) && is_array( $cached[ $sig ] ) ) {
+			self::$keep_ids[ $sig ] = array_map( 'absint', $cached[ $sig ] );
+			return self::$keep_ids[ $sig ];
+		}
+
+		if ( ! self::has_translations_table() ) {
+			self::$keep_ids[ $sig ] = array();
+			return self::$keep_ids[ $sig ];
+		}
+
+		$table    = self::translations_table();
+		$posts    = $wpdb->posts;
+		$lang_in  = implode( ',', array_fill( 0, count( $langs ), '%s' ) );
+		$params   = $langs;
+		$params[] = 'post_product';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT COALESCE( MIN(CASE WHEN t.language_code IN ({$lang_in}) AND p.post_status = 'publish' THEN t.element_id END), MIN(t.element_id) ) AS keep_id FROM {$table} t LEFT JOIN {$posts} p ON p.ID = t.element_id WHERE t.element_type = %s GROUP BY t.trid", $params ) );
+
+		$ids = array();
+		if ( is_array( $rows ) ) {
+			foreach ( $rows as $id ) {
+				$id = absint( $id );
+				if ( $id > 0 ) {
+					$ids[] = $id;
+				}
+			}
+		}
+
+		self::$keep_ids[ $sig ] = $ids;
+		$store                  = is_array( $cached ) ? $cached : array();
+		$store[ $sig ]          = $ids;
+		set_transient( 'oli_as_wpml_keep_ids', $store, 12 * HOUR_IN_SECONDS );
+
+		return $ids;
 	}
 
 	/**

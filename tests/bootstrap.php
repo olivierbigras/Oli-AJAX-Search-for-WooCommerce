@@ -104,7 +104,9 @@ if ( ! function_exists( 'apply_filters' ) ) {
 	 * @return mixed
 	 */
 	function apply_filters( $hook, $value ) {
-		unset( $hook );
+		if ( isset( $GLOBALS['oli_as_test_filters'][ $hook ] ) ) {
+			return $GLOBALS['oli_as_test_filters'][ $hook ];
+		}
 		return $value;
 	}
 }
@@ -166,6 +168,63 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', '/tmp/oli-as-tests/' );
 }
 
+if ( ! defined( 'HOUR_IN_SECONDS' ) ) {
+	define( 'HOUR_IN_SECONDS', 3600 );
+}
+
+if ( ! function_exists( 'get_transient' ) ) {
+	/**
+	 * Test stub.
+	 *
+	 * @param string $key Transient.
+	 * @return mixed
+	 */
+	function get_transient( $key ) {
+		return isset( $GLOBALS['oli_as_test_transients'][ $key ] ) ? $GLOBALS['oli_as_test_transients'][ $key ] : false;
+	}
+}
+
+if ( ! function_exists( 'set_transient' ) ) {
+	/**
+	 * Test stub.
+	 *
+	 * @param string $key   Transient.
+	 * @param mixed  $value Value.
+	 * @return bool
+	 */
+	function set_transient( $key, $value ) {
+		$GLOBALS['oli_as_test_transients'][ $key ] = $value;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'delete_transient' ) ) {
+	/**
+	 * Test stub.
+	 *
+	 * @param string $key Transient.
+	 * @return bool
+	 */
+	function delete_transient( $key ) {
+		unset( $GLOBALS['oli_as_test_transients'][ $key ] );
+		return true;
+	}
+}
+
+if ( ! function_exists( 'update_option' ) ) {
+	/**
+	 * Test stub.
+	 *
+	 * @param string $key   Option.
+	 * @param mixed  $value Value.
+	 * @return bool
+	 */
+	function update_option( $key, $value ) {
+		$GLOBALS['oli_as_test_options'][ $key ] = $value;
+		return true;
+	}
+}
+
 require dirname( __DIR__ ) . '/includes/class-oli-as-tokenizer.php';
 require dirname( __DIR__ ) . '/includes/class-oli-as-synonyms.php';
 require dirname( __DIR__ ) . '/includes/class-oli-as-relevance.php';
@@ -178,3 +237,7 @@ require dirname( __DIR__ ) . '/includes/class-oli-as-install.php';
 require dirname( __DIR__ ) . '/includes/class-oli-as-cache.php';
 require dirname( __DIR__ ) . '/includes/class-oli-as-search.php';
 require dirname( __DIR__ ) . '/includes/compat/class-oli-as-compat-wpml.php';
+require dirname( __DIR__ ) . '/includes/compat/class-oli-as-compat-translatepress.php';
+require dirname( __DIR__ ) . '/includes/compat/class-oli-as-compat-polylang.php';
+require dirname( __DIR__ ) . '/includes/compat/class-oli-as-compat-qtranslate.php';
+require dirname( __DIR__ ) . '/includes/class-oli-as-rest.php';

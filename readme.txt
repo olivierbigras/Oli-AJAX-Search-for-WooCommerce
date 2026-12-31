@@ -3,7 +3,7 @@ Contributors: bigrat95
 Donate link: https://olivierbigras.com/
 Tags: woocommerce, ajax search, live search, product search, autocomplete
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.2.3
 License: GPLv2 or later
@@ -98,6 +98,7 @@ The plugin header and this readme link to https://olivierbigras.com/. Those link
 * Les titres et extraits décodent les entités HTML; le texte reste échappé côté navigateur.
 * Le lien « Voir tous les produits » est dans un pied fixe sous la liste.
 * WPML : un produit n’apparaît plus en double ni dans l’autre langue.
+* Clé de cache, surlignage, plafond de requête et cache WPML resserrés.
 
 = 0.2.2 =
 * Exclude development files from the distributable ZIP (.distignore / export-ignore).

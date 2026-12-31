@@ -50,6 +50,8 @@ class FrontendSearchTest extends TestCase {
 		$this->assertStringContainsString( 'searching || paintedSeq !== inputSeq', $src );
 		$this->assertStringContainsString( 'var onInput = debounce', $src );
 		$this->assertStringContainsString( "input.addEventListener('input', function ()", $src );
+		$this->assertStringContainsString( 'var raw = String(text == null ? \'\' : text);', $src );
+		$this->assertStringContainsString( 'escapeHtml(raw.slice(range[0], range[1]))', $src );
 	}
 
 	/**

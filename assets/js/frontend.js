@@ -61,9 +61,9 @@
 	}
 
 	function highlight(text, query) {
-		var escaped = escapeHtml(text);
+		var raw = String(text == null ? '' : text);
 		if (!query) {
-			return escaped;
+			return escapeHtml(raw);
 		}
 		var tokens = String(query)
 			.toLowerCase()
@@ -71,11 +71,48 @@
 			.filter(function (token) {
 				return token.length >= 2;
 			});
+		if (!tokens.length) {
+			return escapeHtml(raw);
+		}
+
+		var lower = raw.toLowerCase();
+		var ranges = [];
 		tokens.forEach(function (token) {
-			var re = new RegExp('(' + escapeRegExp(token) + ')', 'ig');
-			escaped = escaped.replace(re, '<mark class="oli-as-highlight">$1</mark>');
+			var start = 0;
+			var index = lower.indexOf(token, start);
+			while (index !== -1) {
+				ranges.push([index, index + token.length]);
+				start = index + token.length;
+				index = lower.indexOf(token, start);
+			}
 		});
-		return escaped;
+		if (!ranges.length) {
+			return escapeHtml(raw);
+		}
+
+		ranges.sort(function (left, right) {
+			return left[0] - right[0] || left[1] - right[1];
+		});
+
+		var merged = [];
+		ranges.forEach(function (range) {
+			var last = merged[merged.length - 1];
+			if (!last || range[0] > last[1]) {
+				merged.push([range[0], range[1]]);
+			} else if (range[1] > last[1]) {
+				last[1] = range[1];
+			}
+		});
+
+		var html = '';
+		var cursor = 0;
+		merged.forEach(function (range) {
+			html += escapeHtml(raw.slice(cursor, range[0]));
+			html += '<mark class="oli-as-highlight">' + escapeHtml(raw.slice(range[0], range[1])) + '</mark>';
+			cursor = range[1];
+		});
+		html += escapeHtml(raw.slice(cursor));
+		return html;
 	}
 
 	function isMobile() {

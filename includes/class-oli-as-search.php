@@ -170,32 +170,27 @@ class Oli_AS_Search {
 
 		$wpml_join  = '';
 		$wpml_where = '';
-		$wpml_langs = array();
+		$wpml_ids   = array();
 		if ( Oli_AS_Compat_WPML::has_translations_table() ) {
-			$icl        = Oli_AS_Compat_WPML::translations_table();
-			$posts      = $wpdb->posts;
-			$wpml_langs = Oli_AS_Compat_WPML::language_codes( $lang );
-			$lang_in    = implode( ',', array_fill( 0, count( $wpml_langs ), '%s' ) );
-			$wpml_join  = " LEFT JOIN {$icl} oli_wpml_self
+			$icl       = Oli_AS_Compat_WPML::translations_table();
+			$wpml_ids  = Oli_AS_Compat_WPML::keep_product_ids( $lang );
+			$wpml_join = " LEFT JOIN {$icl} oli_wpml_self
 				ON ranked.object_type = 'product'
 				AND oli_wpml_self.element_type = 'post_product'
-				AND oli_wpml_self.element_id = ranked.object_id
-			LEFT JOIN (
-				SELECT t.trid,
-					COALESCE(
-						MIN(CASE WHEN t.language_code IN ({$lang_in}) AND p.post_status = 'publish' THEN t.element_id END),
-						MIN(t.element_id)
-					) AS keep_id
-				FROM {$icl} t
-				LEFT JOIN {$posts} p ON p.ID = t.element_id
-				WHERE t.element_type = 'post_product'
-				GROUP BY t.trid
-			) oli_wpml_keep ON oli_wpml_keep.trid = oli_wpml_self.trid";
-			$wpml_where = " WHERE (
-				ranked.object_type <> 'product'
-				OR oli_wpml_self.translation_id IS NULL
-				OR ranked.object_id = oli_wpml_keep.keep_id
-			)";
+				AND oli_wpml_self.element_id = ranked.object_id";
+			if ( empty( $wpml_ids ) ) {
+				$wpml_where = " WHERE (
+					ranked.object_type <> 'product'
+					OR oli_wpml_self.translation_id IS NULL
+				)";
+			} else {
+				$id_in      = implode( ',', array_fill( 0, count( $wpml_ids ), '%d' ) );
+				$wpml_where = " WHERE (
+					ranked.object_type <> 'product'
+					OR oli_wpml_self.translation_id IS NULL
+					OR ranked.object_id IN ({$id_in})
+				)";
+			}
 		}
 
 		$sql = "SELECT ranked.object_key, ranked.object_id, ranked.object_type, ranked.language, ranked.title, ranked.sku, ranked.excerpt, ranked.url, ranked.image_id, ranked.parent_id, ranked.extra, ranked.score, ranked.coverage
@@ -223,8 +218,8 @@ class Oli_AS_Search {
 			LIMIT {$limit}";
 
 		$prepare_params = array_merge( $this->term_union_params( $term_set ), $params );
-		if ( ! empty( $wpml_langs ) ) {
-			$prepare_params = array_merge( $prepare_params, $wpml_langs );
+		if ( ! empty( $wpml_ids ) ) {
+			$prepare_params = array_merge( $prepare_params, $wpml_ids );
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
