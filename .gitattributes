@@ -12,5 +12,6 @@ package*.json export-ignore
 .gitignore export-ignore
 .distignore export-ignore
 .gitattributes export-ignore
+# Aucun fichier Markdown dans git archive / le ZIP WordPress.org.
 *.md export-ignore
 /.wordpress-org export-ignore

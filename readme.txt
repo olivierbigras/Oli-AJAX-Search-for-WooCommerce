@@ -5,7 +5,7 @@ Tags: woocommerce, ajax search, live search, product search, autocomplete
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.3
+Stable tag: 0.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 9.0
@@ -92,6 +92,12 @@ The plugin header and this readme link to https://olivierbigras.com/. Those link
 
 == Changelog ==
 
+= 0.2.4 =
+* Échap ferme le panneau même si le focus est sur un résultat ou sur « Voir tous les produits », puis remet le focus dans le champ sans rouvrir la liste.
+* Sous le minimum de caractères, la liste se vide dès la saisie et la requête en cours est annulée.
+* La petite roue de chargement disparaît si la requête est annulée, si le panneau se ferme ou en cas d’erreur.
+* Le ZIP de distribution n’inclut aucun fichier .md.
+
 = 0.2.3 =
 * Suggestions plus rapides : URL `/oli-as/suggest/` sans 301, préchargement des produits et des images.
 * Pendant la frappe, les anciens résultats sont remplacés par « Recherche en cours… »; les réponses périmées sont ignorées.
@@ -120,6 +126,9 @@ The plugin header and this readme link to https://olivierbigras.com/. Those link
 * Initial release.
 
 == Upgrade Notice ==
+
+= 0.2.4 =
+Correctifs clavier et d’affichage des suggestions. Aucune reconstruction d’index n’est requise.
 
 = 0.2.3 =
 Le cache des suggestions est vidé à la mise à jour. Aucune reconstruction d’index n’est requise.

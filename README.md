@@ -3,7 +3,7 @@
 Fast live AJAX search for WooCommerce. Independent GPL plugin with a custom index, typo tolerance, and multilingual support.
 
 **Requires:** WordPress 6.5+, PHP 7.4+, WooCommerce 9.0+  
-**Version:** 0.2.3  
+**Version:** 0.2.4  
 **License:** GPL-2.0-or-later
 
 ## Features
@@ -39,4 +39,7 @@ composer install
 composer lint
 composer phpcs
 composer test
+npm install --no-fund --no-audit --no-package-lock jsdom@24.1.3
+node tests/js/highlight-xss.js
+node tests/js/frontend-panel.js
 ```

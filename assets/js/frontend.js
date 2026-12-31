@@ -14,14 +14,18 @@
 
 	function debounce(fn, wait) {
 		var t;
-		return function () {
+		function wrapped() {
 			var ctx = this;
 			var args = arguments;
 			window.clearTimeout(t);
 			t = window.setTimeout(function () {
 				fn.apply(ctx, args);
 			}, wait);
+		}
+		wrapped.cancel = function () {
+			window.clearTimeout(t);
 		};
+		return wrapped;
 	}
 
 	function getRecent() {
@@ -275,11 +279,11 @@
 		var active = -1;
 		var overlay = null;
 		var lastQuery = '';
-		var preloader = qs(root, '.oli-as-preloader');
 		var inputSeq = 0;
 		var paintedSeq = 0;
 		var searching = false;
 		var abortCtl = null;
+		var skipFocusOpen = false;
 		var optionPrefix = (list && list.id ? list.id : 'oli-as-list') + '-opt-';
 
 		if (!form || !input || !panel || !list) {
@@ -349,9 +353,39 @@
 		}
 
 		function setLoading(on) {
-			if (preloader && cfg.showPreloader) {
-				preloader.hidden = !on;
+			if (!cfg.showPreloader) {
+				return;
 			}
+			root.querySelectorAll('.oli-as-preloader, .oli-as-preloader-img').forEach(function (node) {
+				node.hidden = !on;
+			});
+		}
+
+		function abortPending() {
+			if (abortCtl) {
+				abortCtl.abort();
+				abortCtl = null;
+			}
+			setLoading(false);
+		}
+
+		function minChars() {
+			var value = parseInt(cfg.minChars, 10);
+			return value > 0 ? value : 3;
+		}
+
+		function clearSuggestions() {
+			items = [];
+			active = -1;
+			searching = false;
+			list.innerHTML = '';
+			setSeeAll('');
+			if (details) {
+				details.hidden = true;
+				details.innerHTML = '';
+			}
+			announce('');
+			setActive(-1);
 		}
 
 		function openPanel() {
@@ -367,7 +401,22 @@
 			}
 			setSeeAll('');
 			setExpanded(false);
+			setLoading(false);
 			syncDarken();
+		}
+
+		function dismissPanel() {
+			if (onInput && typeof onInput.cancel === 'function') {
+				onInput.cancel();
+			}
+			inputSeq += 1;
+			abortPending();
+			searching = false;
+			closePanel();
+			closeOverlay();
+			skipFocusOpen = true;
+			input.focus();
+			skipFocusOpen = false;
 		}
 
 		function showSearching() {
@@ -456,18 +505,18 @@
 		var onInput = debounce(function () {
 			var seq = inputSeq;
 			var query = input.value.trim();
-			if (query.length < cfg.minChars) {
+			if (query.length < minChars()) {
 				searching = false;
+				abortPending();
 				if (!query) {
 					showRecent();
 				} else {
+					clearSuggestions();
 					closePanel();
 				}
 				return;
 			}
-			if (abortCtl) {
-				abortCtl.abort();
-			}
+			abortPending();
 			abortCtl = typeof AbortController === 'function' ? new AbortController() : null;
 			setLoading(true);
 			fetchSuggestions(query, abortCtl ? abortCtl.signal : null).then(function (data) {
@@ -482,31 +531,37 @@
 				paintedSeq = seq;
 				paint(data);
 			}).catch(function (error) {
-				if (isAbortError(error) || seq !== inputSeq) {
+				if (seq !== inputSeq) {
 					return;
 				}
 				searching = false;
 				setLoading(false);
+				if (isAbortError(error)) {
+					return;
+				}
 			});
 		}, cfg.debounce || 180);
 
 		input.addEventListener('input', function () {
 			inputSeq += 1;
-			if (abortCtl) {
-				abortCtl.abort();
-				abortCtl = null;
-			}
+			abortPending();
 			var query = input.value.trim();
-			if (query.length >= cfg.minChars) {
+			if (query.length >= minChars()) {
 				showSearching();
 			} else {
 				searching = false;
 				announce('');
+				clearSuggestions();
+				closePanel();
 			}
 			onInput();
 		});
 		input.addEventListener('focus', function () {
-			if (!input.value.trim()) {
+			if (skipFocusOpen) {
+				return;
+			}
+			var query = input.value.trim();
+			if (!query) {
 				showRecent();
 			}
 			if (cfg.mobileOverlay && isOverlayMobile()) {
@@ -518,15 +573,42 @@
 			pushRecent(input.value.trim());
 		});
 
-		input.addEventListener('keydown', function (event) {
+		function isPanelFocusTarget(node) {
+			if (!node || !root.contains(node)) {
+				return false;
+			}
+			if (node === input) {
+				return true;
+			}
+			if (node.classList && (node.classList.contains('oli-as-item') || node.classList.contains('oli-as-see-all'))) {
+				return true;
+			}
+			return !!(node.closest && (node.closest('.oli-as-item') || node.closest('.oli-as-see-all') || node.closest('.oli-as-panel')));
+		}
+
+		function onRootKeydown(event) {
 			var nodes = list.querySelectorAll('.oli-as-item');
+			if (event.key === 'Escape') {
+				if (!isPanelFocusTarget(event.target) && document.activeElement !== input) {
+					return;
+				}
+				if (panel.hidden && !overlay) {
+					return;
+				}
+				event.preventDefault();
+				dismissPanel();
+				return;
+			}
+			if (document.activeElement !== input) {
+				return;
+			}
 			if (event.key === 'ArrowDown') {
 				event.preventDefault();
 				setActive(Math.min(nodes.length - 1, active + 1));
 			} else if (event.key === 'ArrowUp') {
 				event.preventDefault();
 				setActive(Math.max(0, active - 1));
-			} else if (event.key === 'Enter' && document.activeElement === input && !panel.hidden) {
+			} else if (event.key === 'Enter' && !panel.hidden) {
 				if (searching || paintedSeq !== inputSeq) {
 					event.preventDefault();
 					return;
@@ -536,14 +618,18 @@
 					pushRecent(input.value.trim());
 					window.location.href = nodes[active].getAttribute('href');
 				}
-			} else if (event.key === 'Escape') {
-				closePanel();
-				closeOverlay();
 			}
-		});
+		}
+
+		root.addEventListener('keydown', onRootKeydown);
 
 		document.addEventListener('click', function (event) {
 			if (!root.contains(event.target) && (!overlay || !overlay.contains(event.target))) {
+				if (onInput && typeof onInput.cancel === 'function') {
+					onInput.cancel();
+				}
+				inputSeq += 1;
+				abortPending();
 				closePanel();
 			}
 		});
