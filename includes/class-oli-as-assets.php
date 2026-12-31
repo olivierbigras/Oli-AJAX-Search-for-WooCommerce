@@ -120,7 +120,7 @@ class Oli_AS_Assets {
 			'oli-as-frontend',
 			'oliAsSettings',
 			array(
-				'prettyUrl'         => esc_url_raw( Oli_AS_Language::instance()->url( home_url( '/oli-as/suggest' ), $lang ) ),
+				'prettyUrl'         => esc_url_raw( Oli_AS_Language::instance()->url( home_url( '/oli-as/suggest/' ), $lang ) ),
 				'restUrl'           => esc_url_raw( rest_url( 'oli-as/v1/suggest' ) ),
 				'ajaxUrl'           => admin_url( 'admin-ajax.php' ),
 				'nonce'             => wp_create_nonce( 'oli_as_search' ),
@@ -168,6 +168,7 @@ class Oli_AS_Assets {
 					'recent'     => __( 'Recent searches', 'oli-ajax-search' ),
 					'close'      => __( 'Close search', 'oli-ajax-search' ),
 					'search'     => __( 'Search', 'oli-ajax-search' ),
+					'searching'  => __( 'Searching…', 'oli-ajax-search' ),
 					'sale'       => __( 'Sale', 'oli-ajax-search' ),
 					'featured'   => __( 'Featured', 'oli-ajax-search' ),
 				),

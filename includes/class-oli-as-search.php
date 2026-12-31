@@ -58,6 +58,7 @@ class Oli_AS_Search {
 		);
 
 		$scored = $this->query_index( $tokens, $lang, array_sum( $limits ) + 20 );
+		$this->prime_result_caches( $scored );
 		$bucket = array(
 			'product'   => array(),
 			'category'  => array(),
@@ -124,7 +125,13 @@ class Oli_AS_Search {
 		foreach ( $rows as $row ) {
 			$ids[] = (int) $row['object_id'];
 		}
-		return array_values( array_unique( $ids ) );
+		$ids = array_values( array_unique( $ids ) );
+
+		if ( Oli_AS_Compat_WPML::is_active() ) {
+			$ids = Oli_AS_Compat_WPML::dedupe_ids( $ids, $lang );
+		}
+
+		return $ids;
 	}
 
 	/**
@@ -153,13 +160,38 @@ class Oli_AS_Search {
 		$placeholders = implode( ',', array_fill( 0, count( $term_set ), '%s' ) );
 		$params       = array_merge( array( $lang ), array_keys( $term_set ) );
 
+		$limit = max( 1, min( 200, (int) $limit ) );
+
 		$type_sql = '';
 		if ( ! empty( $types ) ) {
 			$type_sql = ' AND d.object_type IN (' . implode( ',', array_fill( 0, count( $types ), '%s' ) ) . ')';
 			$params   = array_merge( $params, $types );
 		}
 
-		$limit = max( 1, min( 200, (int) $limit ) );
+		$wpml_join  = '';
+		$wpml_where = '';
+		$wpml_ids   = array();
+		if ( Oli_AS_Compat_WPML::has_translations_table() ) {
+			$icl       = Oli_AS_Compat_WPML::translations_table();
+			$wpml_ids  = Oli_AS_Compat_WPML::keep_product_ids( $lang );
+			$wpml_join = " LEFT JOIN {$icl} oli_wpml_self
+				ON ranked.object_type = 'product'
+				AND oli_wpml_self.element_type = 'post_product'
+				AND oli_wpml_self.element_id = ranked.object_id";
+			if ( empty( $wpml_ids ) ) {
+				$wpml_where = " WHERE (
+					ranked.object_type <> 'product'
+					OR oli_wpml_self.translation_id IS NULL
+				)";
+			} else {
+				$id_in      = implode( ',', array_fill( 0, count( $wpml_ids ), '%d' ) );
+				$wpml_where = " WHERE (
+					ranked.object_type <> 'product'
+					OR oli_wpml_self.translation_id IS NULL
+					OR ranked.object_id IN ({$id_in})
+				)";
+			}
+		}
 
 		$sql = "SELECT ranked.object_key, ranked.object_id, ranked.object_type, ranked.language, ranked.title, ranked.sku, ranked.excerpt, ranked.url, ranked.image_id, ranked.parent_id, ranked.extra, ranked.score, ranked.coverage
 			FROM (
@@ -180,14 +212,62 @@ class Oli_AS_Search {
 				{$type_sql}
 				GROUP BY d.object_key, d.object_id, d.object_type, d.language, d.title, d.sku, d.excerpt, d.url, d.image_id, d.parent_id, d.extra
 			) ranked
+			{$wpml_join}
+			{$wpml_where}
 			ORDER BY (ranked.coverage * 15) + ranked.score DESC
 			LIMIT {$limit}";
 
 		$prepare_params = array_merge( $this->term_union_params( $term_set ), $params );
+		if ( ! empty( $wpml_ids ) ) {
+			$prepare_params = array_merge( $prepare_params, $wpml_ids );
+		}
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 		$rows = $wpdb->get_results( $wpdb->prepare( $sql, $prepare_params ), ARRAY_A );
 
 		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Primes post and product caches for suggestion rows.
+	 *
+	 * @since 0.2.3
+	 *
+	 * @param array<int, array<string, mixed>> $rows Ranked rows.
+	 * @return void
+	 */
+	protected function prime_result_caches( $rows ) {
+		$product_ids = array();
+		$image_ids   = array();
+
+		foreach ( (array) $rows as $row ) {
+			if ( isset( $row['object_type'] ) && 'product' === $row['object_type'] && ! empty( $row['object_id'] ) ) {
+				$product_ids[] = absint( $row['object_id'] );
+			}
+			if ( ! empty( $row['image_id'] ) ) {
+				$image_ids[] = absint( $row['image_id'] );
+			}
+		}
+
+		$product_ids = array_values( array_unique( array_filter( $product_ids ) ) );
+		$image_ids   = array_values( array_unique( array_filter( $image_ids ) ) );
+
+		if ( ! empty( $product_ids ) && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( $product_ids, false, true );
+		}
+		if ( ! empty( $image_ids ) && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( $image_ids, false, true );
+		}
+		if ( ! empty( $product_ids ) && function_exists( 'wc_get_products' ) ) {
+			wc_get_products(
+				array(
+					'include' => $product_ids,
+					'limit'   => count( $product_ids ),
+					'status'  => 'publish',
+					'return'  => 'objects',
+				)
+			);
+		}
 	}
 
 	/**
@@ -212,7 +292,7 @@ class Oli_AS_Search {
 
 			$like = $wpdb->esc_like( $token ) . '%';
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$prefix_terms = $wpdb->get_col( $wpdb->prepare( "SELECT term FROM {$dict} WHERE language = %s AND term LIKE %s LIMIT 40", $lang, $like ) );
+			$prefix_terms = $wpdb->get_col( $wpdb->prepare( "SELECT term FROM {$dict} WHERE term LIKE %s AND language = %s LIMIT 40", $like, $lang ) );
 			if ( is_array( $prefix_terms ) ) {
 				foreach ( $prefix_terms as $term ) {
 					$map[ $term ] = $token;
@@ -226,7 +306,7 @@ class Oli_AS_Search {
 			$prefix = mb_substr( $token, 0, 3, 'UTF-8' );
 			$plike  = $wpdb->esc_like( $prefix ) . '%';
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$candidates = $wpdb->get_col( $wpdb->prepare( "SELECT term FROM {$dict} WHERE language = %s AND term LIKE %s LIMIT 80", $lang, $plike ) );
+			$candidates = $wpdb->get_col( $wpdb->prepare( "SELECT term FROM {$dict} WHERE term LIKE %s AND language = %s LIMIT 80", $plike, $lang ) );
 			if ( is_array( $candidates ) ) {
 				foreach ( $candidates as $candidate ) {
 					if ( Oli_AS_Relevance::is_fuzzy_match( $token, $candidate, $level ) ) {
@@ -291,10 +371,10 @@ class Oli_AS_Search {
 		$item = array(
 			'id'              => (int) $row['object_id'],
 			'type'            => $row['object_type'],
-			'title'           => $row['title'],
+			'title'           => html_entity_decode( wp_strip_all_tags( (string) $row['title'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
 			'url'             => $row['url'],
 			'sku'             => Oli_AS_Settings::enabled( 'show_sku' ) ? $row['sku'] : '',
-			'excerpt'         => Oli_AS_Settings::enabled( 'show_excerpt' ) ? wp_trim_words( wp_strip_all_tags( (string) $row['excerpt'] ), 18 ) : '',
+			'excerpt'         => Oli_AS_Settings::enabled( 'show_excerpt' ) ? wp_trim_words( html_entity_decode( wp_strip_all_tags( (string) $row['excerpt'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ), 18 ) : '',
 			'image'           => Oli_AS_Settings::enabled( 'show_image' ) ? $this->image_url( (int) $row['image_id'] ) : '',
 			'score'           => isset( $row['score'] ) ? (float) $row['score'] : 0.0,
 			'stock'           => isset( $extra['stock'] ) ? $extra['stock'] : '',

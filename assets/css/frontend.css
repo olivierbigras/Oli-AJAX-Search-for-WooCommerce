@@ -162,6 +162,7 @@
 	right: 0;
 	top: calc(100% + 0.4rem);
 	display: flex;
+	flex-direction: column;
 	background: var(--oli-as-sug-bg);
 	color: var(--oli-as-sug-text);
 	border: 1px solid var(--oli-as-sug-border);
@@ -185,14 +186,30 @@
 	min-width: 0;
 }
 
+.oli-as-footer {
+	flex: 0 0 auto;
+	min-height: 44px;
+	border-top: 1px solid #e5e5e5;
+	display: flex;
+	align-items: center;
+}
+
+.oli-as-footer[hidden] {
+	display: none;
+}
+
 .oli-as-details {
-	flex: 0 0 16rem;
-	border-left: 1px solid var(--oli-as-sug-border);
+	flex: 0 0 auto;
+	border-top: 1px solid var(--oli-as-sug-border);
 	padding: 1rem;
 	background: var(--oli-as-hover);
 }
 
 .oli-as-details[hidden] {
+	display: none;
+}
+
+.oli-as-live[hidden] {
 	display: none;
 }
 
@@ -273,6 +290,13 @@
 	font-weight: 600;
 	color: var(--oli-as-accent);
 	text-decoration: none;
+	width: 100%;
+}
+
+.oli-as-footer .oli-as-see-all {
+	min-height: 44px;
+	display: flex;
+	align-items: center;
 }
 
 .oli-as-layout-icon .oli-as-form,
@@ -318,6 +342,10 @@
 	flex: 1 1 auto;
 	max-height: none;
 	box-shadow: none;
+}
+
+.oli-as-overlay .oli-as-suggestions {
+	max-height: none;
 }
 
 .oli-as-close {
