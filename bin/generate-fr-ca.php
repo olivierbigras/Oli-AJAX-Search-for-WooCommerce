@@ -147,6 +147,7 @@ $map = array(
 	'Schedule time' => 'Heure planifiée',
 	'Scheduling indexing' => 'Planification de l’indexation',
 	'Search' => 'Recherche',
+	'Searching…' => 'Recherche en cours…',
 	'Search Analytics' => 'Analytique de recherche',
 	'Search analytics system helps to eliminate search phrases that don’t return any results.' => 'L’analytique de recherche aide à éliminer les expressions qui ne retournent aucun résultat.',
 	'Search bar' => 'Barre de recherche',

@@ -56,6 +56,10 @@ class Oli_AS_Install {
 
 		add_rewrite_rule( '^oli-as/suggest/?$', 'index.php?oli_as_suggest=1', 'top' );
 		flush_rewrite_rules();
+
+		if ( class_exists( 'Oli_AS_Cache' ) ) {
+			Oli_AS_Cache::bump();
+		}
 	}
 
 	/**
@@ -204,6 +208,28 @@ class Oli_AS_Install {
 		}
 
 		self::migrate_options();
+		self::maybe_bump_cache();
+	}
+
+	/**
+	 * Invalidates suggestion caches when the plugin version changes.
+	 *
+	 * @since 0.2.3
+	 *
+	 * @return void
+	 */
+	public static function maybe_bump_cache() {
+		if ( ! defined( 'OLI_AS_VERSION' ) || ! class_exists( 'Oli_AS_Cache' ) ) {
+			return;
+		}
+
+		$stored = (string) get_option( 'oli_as_plugin_version', '' );
+		if ( OLI_AS_VERSION === $stored ) {
+			return;
+		}
+
+		Oli_AS_Cache::bump();
+		update_option( 'oli_as_plugin_version', OLI_AS_VERSION, false );
 	}
 
 	/**

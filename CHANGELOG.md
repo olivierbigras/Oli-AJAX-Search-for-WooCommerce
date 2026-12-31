@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3
+
+- M28 : l’URL jolie des suggestions pointe vers `/oli-as/suggest/` (barre oblique finale) pour éviter une redirection 301. Chaque saisie reçoit un numéro croissant; les anciennes suggestions sont remplacées tout de suite par « Recherche en cours… » / « Searching… » dans une région `aria-live`; la requête précédente est annulée; une réponse n’est peinte que si elle correspond à la dernière saisie; Entrée n’ouvre plus un ancien résultat. Le debounce réseau est conservé.
+- M28 : hors cache, les produits et images des suggestions sont préchargés, et le dictionnaire est interrogé avec le préfixe de terme en premier. La requête de pertinence reste la même, pour ne pas changer les résultats. Objectif : moins d’une seconde.
+- M27 : les titres et extraits des suggestions décodent les entités HTML (`&#8211;`, `&#8221;`, `&#8243;`) après `wp_strip_all_tags`. Le JS continue d’échapper le texte avant de l’insérer. Le cache des suggestions est invalidé à l’activation et au changement de version.
+- M29 : le lien « Voir tous les produits » / « See all products » sort de la liste défilante et va dans un pied fixe sous `.oli-as-suggestions`.
+- WPML : avant la limite SQL, un groupe de traductions (`trid`, `post_product`) ne garde que la traduction publiée dans la langue demandée, sinon le plus petit ID. Un filet PHP dédoublonne aussi les réponses en cache. Sans WPML, aucun changement. L’index n’est pas modifié.
+
 ## 0.2.2
 
 - Exclude development files from the distributable ZIP via `.distignore` and `.gitattributes` `export-ignore`.

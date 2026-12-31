@@ -106,6 +106,11 @@ class Oli_AS_Shortcode {
 					autocorrect="off"
 					autocapitalize="none"
 					spellcheck="false"
+					role="combobox"
+					aria-autocomplete="list"
+					aria-expanded="false"
+					aria-controls="<?php echo esc_attr( $uid ); ?>-list"
+					aria-activedescendant=""
 				/>
 				<input type="hidden" name="post_type" value="product" />
 				<input type="hidden" name="oli_as" value="1" />
@@ -128,8 +133,12 @@ class Oli_AS_Shortcode {
 				<?php endif; ?>
 			</form>
 			<div class="oli-as-panel" hidden>
-				<div class="oli-as-suggestions" role="listbox"></div>
+				<div class="oli-as-suggestions" id="<?php echo esc_attr( $uid ); ?>-list" role="listbox"></div>
+				<div class="oli-as-footer" hidden>
+					<a class="oli-as-see-all" href="#"></a>
+				</div>
 				<aside class="oli-as-details" hidden></aside>
+				<div class="oli-as-live screen-reader-text" aria-live="polite" aria-atomic="true"></div>
 			</div>
 		</div>
 		<?php

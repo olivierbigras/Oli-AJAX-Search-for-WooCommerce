@@ -55,6 +55,89 @@ if ( ! function_exists( 'sanitize_text_field' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_strip_all_tags' ) ) {
+	/**
+	 * Test stub.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	function wp_strip_all_tags( $text ) {
+		return trim( strip_tags( (string) $text ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
+	}
+}
+
+if ( ! function_exists( 'wp_trim_words' ) ) {
+	/**
+	 * Test stub.
+	 *
+	 * @param string $text  Text.
+	 * @param int    $count Word count.
+	 * @return string
+	 */
+	function wp_trim_words( $text, $count = 18 ) {
+		$words = preg_split( '/\s+/', trim( (string) $text ) );
+		if ( ! is_array( $words ) ) {
+			return '';
+		}
+		return implode( ' ', array_slice( $words, 0, (int) $count ) );
+	}
+}
+
+if ( ! function_exists( 'has_filter' ) ) {
+	/**
+	 * Test stub.
+	 *
+	 * @return bool
+	 */
+	function has_filter() {
+		return false;
+	}
+}
+
+if ( ! function_exists( 'apply_filters' ) ) {
+	/**
+	 * Test stub.
+	 *
+	 * @param string $hook  Hook.
+	 * @param mixed  $value Value.
+	 * @return mixed
+	 */
+	function apply_filters( $hook, $value ) {
+		unset( $hook );
+		return $value;
+	}
+}
+
+if ( ! function_exists( 'get_option' ) ) {
+	/**
+	 * Test stub.
+	 *
+	 * @param string $key     Option name.
+	 * @param mixed  $default Default.
+	 * @return mixed
+	 */
+	function get_option( $key, $default = false ) {
+		if ( class_exists( 'Oli_AS_Settings' ) && Oli_AS_Settings::OPTION === $key ) {
+			$defaults                 = Oli_AS_Settings::defaults();
+			$defaults['show_excerpt'] = '1';
+			return $defaults;
+		}
+		return $default;
+	}
+}
+
+if ( ! function_exists( 'get_locale' ) ) {
+	/**
+	 * Test stub.
+	 *
+	 * @return string
+	 */
+	function get_locale() {
+		return 'en_US';
+	}
+}
+
 if ( ! function_exists( 'wp_unslash' ) ) {
 	/**
 	 * Test stub.
@@ -92,3 +175,6 @@ require dirname( __DIR__ ) . '/includes/class-oli-as-settings.php';
 require dirname( __DIR__ ) . '/includes/class-oli-as-visibility.php';
 require dirname( __DIR__ ) . '/includes/class-oli-as-rate-limit.php';
 require dirname( __DIR__ ) . '/includes/class-oli-as-install.php';
+require dirname( __DIR__ ) . '/includes/class-oli-as-cache.php';
+require dirname( __DIR__ ) . '/includes/class-oli-as-search.php';
+require dirname( __DIR__ ) . '/includes/compat/class-oli-as-compat-wpml.php';

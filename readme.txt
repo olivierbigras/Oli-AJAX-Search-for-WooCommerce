@@ -5,7 +5,7 @@ Tags: woocommerce, ajax search, live search, product search, autocomplete
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 9.0
@@ -92,6 +92,13 @@ The plugin header and this readme link to https://olivierbigras.com/. Those link
 
 == Changelog ==
 
+= 0.2.3 =
+* Suggestions plus rapides : URL `/oli-as/suggest/` sans 301, préchargement des produits et des images.
+* Pendant la frappe, les anciens résultats sont remplacés par « Recherche en cours… »; les réponses périmées sont ignorées.
+* Les titres et extraits décodent les entités HTML; le texte reste échappé côté navigateur.
+* Le lien « Voir tous les produits » est dans un pied fixe sous la liste.
+* WPML : un produit n’apparaît plus en double ni dans l’autre langue.
+
 = 0.2.2 =
 * Exclude development files from the distributable ZIP (.distignore / export-ignore).
 
@@ -112,6 +119,9 @@ The plugin header and this readme link to https://olivierbigras.com/. Those link
 * Initial release.
 
 == Upgrade Notice ==
+
+= 0.2.3 =
+Le cache des suggestions est vidé à la mise à jour. Aucune reconstruction d’index n’est requise.
 
 = 0.2.2 =
 Packaging-only release. Settings and index data are unchanged.

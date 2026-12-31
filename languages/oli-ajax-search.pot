@@ -430,6 +430,9 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
+msgid "Searching…"
+msgstr ""
+
 msgid "Search Analytics"
 msgstr ""
 

@@ -88,35 +88,65 @@
 		return window.matchMedia('(max-width: ' + width + 'px)').matches;
 	}
 
-	function fetchSuggestions(query) {
+	function isAbortError(error) {
+		return error && (error.name === 'AbortError' || error.code === 20);
+	}
+
+	function searchingLabel() {
+		if (cfg.i18n && cfg.i18n.searching) {
+			return cfg.i18n.searching;
+		}
+		var lang = String(cfg.lang || '').toLowerCase();
+		return lang.indexOf('fr') === 0 ? 'Recherche en cours…' : 'Searching…';
+	}
+
+	function fetchSuggestions(query, signal) {
 		var suffix = 'q=' + encodeURIComponent(query) + '&lang=' + encodeURIComponent(cfg.lang);
 		var pretty = (cfg.prettyUrl || '') + ((cfg.prettyUrl || '').indexOf('?') === -1 ? '?' : '&') + suffix;
-
-		return window.fetch(pretty, {
+		var fetchOpts = {
 			credentials: 'same-origin',
 			headers: { Accept: 'application/json' }
-		}).then(function (response) {
+		};
+		if (signal) {
+			fetchOpts.signal = signal;
+		}
+
+		return window.fetch(pretty, fetchOpts).then(function (response) {
 			if (!response.ok) {
 				throw new Error('pretty');
 			}
 			return response.json();
-		}).catch(function () {
+		}).catch(function (error) {
+			if (isAbortError(error)) {
+				throw error;
+			}
 			var rest = cfg.restUrl + (cfg.restUrl.indexOf('?') === -1 ? '?' : '&') + suffix;
-			return window.fetch(rest, {
+			var restOpts = {
 				credentials: 'same-origin',
 				headers: {
 					'X-WP-Nonce': cfg.restNonce,
 					Accept: 'application/json'
 				}
-			}).then(function (response) {
+			};
+			if (signal) {
+				restOpts.signal = signal;
+			}
+			return window.fetch(rest, restOpts).then(function (response) {
 				if (!response.ok) {
 					throw new Error('rest');
 				}
 				return response.json();
 			});
-		}).catch(function () {
+		}).catch(function (error) {
+			if (isAbortError(error)) {
+				throw error;
+			}
 			var ajax = cfg.ajaxUrl + '?action=oli_as_suggest&nonce=' + encodeURIComponent(cfg.nonce) + '&' + suffix;
-			return window.fetch(ajax, { credentials: 'same-origin' }).then(function (response) {
+			var ajaxOpts = { credentials: 'same-origin' };
+			if (signal) {
+				ajaxOpts.signal = signal;
+			}
+			return window.fetch(ajax, ajaxOpts).then(function (response) {
 				return response.json();
 			}).then(function (json) {
 				return json && json.success ? json.data : json;
@@ -200,25 +230,66 @@
 		var panel = qs(root, '.oli-as-panel');
 		var list = qs(root, '.oli-as-suggestions');
 		var details = qs(root, '.oli-as-details');
+		var footer = qs(root, '.oli-as-footer');
+		var seeAll = footer ? qs(footer, '.oli-as-see-all') : null;
+		var live = qs(root, '.oli-as-live');
 		var toggle = qs(root, '.oli-as-icon-toggle');
 		var items = [];
 		var active = -1;
 		var overlay = null;
 		var lastQuery = '';
 		var preloader = qs(root, '.oli-as-preloader');
+		var inputSeq = 0;
+		var paintedSeq = 0;
+		var searching = false;
+		var abortCtl = null;
+		var optionPrefix = (list && list.id ? list.id : 'oli-as-list') + '-opt-';
 
 		if (!form || !input || !panel || !list) {
 			return;
+		}
+
+		function announce(message) {
+			if (live) {
+				live.textContent = message || '';
+			}
+		}
+
+		function setSeeAll(url) {
+			if (!footer || !seeAll) {
+				return;
+			}
+			if (url) {
+				seeAll.setAttribute('href', url);
+				seeAll.textContent = cfg.i18n.seeAll;
+				footer.hidden = false;
+			} else {
+				seeAll.setAttribute('href', '#');
+				seeAll.textContent = '';
+				footer.hidden = true;
+			}
+		}
+
+		function setExpanded(open) {
+			input.setAttribute('aria-expanded', open ? 'true' : 'false');
+			if (!open) {
+				input.setAttribute('aria-activedescendant', '');
+			}
 		}
 
 		function setActive(index) {
 			var nodes = list.querySelectorAll('.oli-as-item');
 			nodes.forEach(function (node) {
 				node.classList.remove('is-active');
+				node.setAttribute('aria-selected', 'false');
 			});
 			active = index;
 			if (nodes[index]) {
 				nodes[index].classList.add('is-active');
+				nodes[index].setAttribute('aria-selected', 'true');
+				if (nodes[index].id) {
+					input.setAttribute('aria-activedescendant', nodes[index].id);
+				}
 				if (cfg.showDetails && details) {
 					var href = nodes[index].getAttribute('href');
 					var item = items.filter(function (row) {
@@ -228,6 +299,8 @@
 					details.innerHTML = html;
 					details.hidden = !html;
 				}
+			} else {
+				input.setAttribute('aria-activedescendant', '');
 			}
 		}
 
@@ -246,6 +319,7 @@
 
 		function openPanel() {
 			panel.hidden = false;
+			setExpanded(true);
 			syncDarken();
 		}
 
@@ -254,7 +328,24 @@
 			if (details) {
 				details.hidden = true;
 			}
+			setSeeAll('');
+			setExpanded(false);
 			syncDarken();
+		}
+
+		function showSearching() {
+			items = [];
+			active = -1;
+			searching = true;
+			lastQuery = input.value.trim();
+			list.innerHTML = '<p class="oli-as-empty oli-as-searching">' + escapeHtml(searchingLabel()) + '</p>';
+			setSeeAll('');
+			if (details) {
+				details.hidden = true;
+			}
+			announce(searchingLabel());
+			openPanel();
+			setActive(-1);
 		}
 
 		function showRecent() {
@@ -270,6 +361,8 @@
 				html += '<a class="oli-as-item" href="#"><span class="oli-as-item-title">' + escapeHtml(query) + '</span></a>';
 			});
 			list.innerHTML = html;
+			setSeeAll('');
+			announce('');
 			openPanel();
 			list.querySelectorAll('.oli-as-item').forEach(function (node) {
 				node.addEventListener('click', function (event) {
@@ -281,6 +374,7 @@
 		}
 
 		function paint(data) {
+			searching = false;
 			items = flatten(data.groups || {});
 			lastQuery = (data && data.query) || input.value.trim();
 			var html = '';
@@ -303,10 +397,16 @@
 			}
 			if (!items.length) {
 				html = '<p class="oli-as-empty">' + escapeHtml(cfg.i18n.noResults) + '</p>';
-			} else if (data.results_url) {
-				html += '<a class="oli-as-see-all" href="' + escapeHtml(data.results_url) + '">' + escapeHtml(cfg.i18n.seeAll) + '</a>';
+				setSeeAll('');
+				announce(cfg.i18n.noResults);
+			} else {
+				setSeeAll(data.results_url || '');
+				announce('');
 			}
 			list.innerHTML = html;
+			list.querySelectorAll('.oli-as-item').forEach(function (node, index) {
+				node.id = optionPrefix + index;
+			});
 			openPanel();
 			setActive(items.length ? 0 : -1);
 			list.querySelectorAll('.oli-as-item').forEach(function (node, index) {
@@ -317,8 +417,10 @@
 		}
 
 		var onInput = debounce(function () {
+			var seq = inputSeq;
 			var query = input.value.trim();
 			if (query.length < cfg.minChars) {
+				searching = false;
 				if (!query) {
 					showRecent();
 				} else {
@@ -326,19 +428,46 @@
 				}
 				return;
 			}
+			if (abortCtl) {
+				abortCtl.abort();
+			}
+			abortCtl = typeof AbortController === 'function' ? new AbortController() : null;
 			setLoading(true);
-			fetchSuggestions(query).then(function (data) {
-				setLoading(false);
-				if (!data) {
+			fetchSuggestions(query, abortCtl ? abortCtl.signal : null).then(function (data) {
+				if (seq !== inputSeq) {
 					return;
 				}
+				setLoading(false);
+				if (!data) {
+					searching = false;
+					return;
+				}
+				paintedSeq = seq;
 				paint(data);
-			}).catch(function () {
+			}).catch(function (error) {
+				if (isAbortError(error) || seq !== inputSeq) {
+					return;
+				}
+				searching = false;
 				setLoading(false);
 			});
 		}, cfg.debounce || 180);
 
-		input.addEventListener('input', onInput);
+		input.addEventListener('input', function () {
+			inputSeq += 1;
+			if (abortCtl) {
+				abortCtl.abort();
+				abortCtl = null;
+			}
+			var query = input.value.trim();
+			if (query.length >= cfg.minChars) {
+				showSearching();
+			} else {
+				searching = false;
+				announce('');
+			}
+			onInput();
+		});
 		input.addEventListener('focus', function () {
 			if (!input.value.trim()) {
 				showRecent();
@@ -360,8 +489,12 @@
 			} else if (event.key === 'ArrowUp') {
 				event.preventDefault();
 				setActive(Math.max(0, active - 1));
-			} else if (event.key === 'Enter' && nodes[active] && document.activeElement === input && !panel.hidden) {
-				if (nodes[active].getAttribute('href') && nodes[active].getAttribute('href') !== '#') {
+			} else if (event.key === 'Enter' && document.activeElement === input && !panel.hidden) {
+				if (searching || paintedSeq !== inputSeq) {
+					event.preventDefault();
+					return;
+				}
+				if (nodes[active] && nodes[active].getAttribute('href') && nodes[active].getAttribute('href') !== '#') {
 					event.preventDefault();
 					pushRecent(input.value.trim());
 					window.location.href = nodes[active].getAttribute('href');

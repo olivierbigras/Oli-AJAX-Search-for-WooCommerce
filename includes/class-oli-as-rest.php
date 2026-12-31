@@ -200,11 +200,12 @@ class Oli_AS_Rest {
 
 		$cached = Oli_AS_Cache::get( $query, $lang );
 		if ( is_array( $cached ) ) {
-			return $cached;
+			return Oli_AS_Compat_WPML::dedupe_payload( $cached );
 		}
 
 		$search = new Oli_AS_Search();
 		$data   = $search->suggest( $query, $lang );
+		$data   = Oli_AS_Compat_WPML::dedupe_payload( $data );
 
 		if ( Oli_AS_Settings::enabled( 'analytics_enabled' ) ) {
 			Oli_AS_Analytics::instance()->record( $query, $data['language'], (int) $data['total'] );

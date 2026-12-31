@@ -430,6 +430,9 @@ msgstr "Planification de l’indexation"
 msgid "Search"
 msgstr "Recherche"
 
+msgid "Searching…"
+msgstr "Recherche en cours…"
+
 msgid "Search Analytics"
 msgstr "Analytique de recherche"
 

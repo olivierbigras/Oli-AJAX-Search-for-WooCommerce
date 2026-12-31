@@ -94,7 +94,7 @@ class Oli_AS_Troubleshooting {
 			array(
 				'label'  => __( 'Search endpoint', 'oli-ajax-search' ),
 				'ok'     => true,
-				'detail' => home_url( '/oli-as/suggest' ),
+				'detail' => home_url( '/oli-as/suggest/' ),
 			),
 			array(
 				'label'  => __( 'PHP version', 'oli-ajax-search' ),
