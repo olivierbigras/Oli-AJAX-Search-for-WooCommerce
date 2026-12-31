@@ -74,4 +74,19 @@ class FrontendSearchTest extends TestCase {
 		$this->assertStringContainsString( 'aria-activedescendant', $js );
 		$this->assertStringNotContainsString( 'html += \'<a class="oli-as-see-all"', $js );
 	}
+
+	/**
+	 * Escape from a result or the see-all footer closes the panel.
+	 *
+	 * @return void
+	 */
+	public function test_escape_from_result_or_see_all_dismisses_panel() {
+		$src = $this->read( 'assets/js/frontend.js' );
+		$this->assertStringContainsString( 'function dismissPanel()', $src );
+		$this->assertStringContainsString( "root.addEventListener('keydown', onRootKeydown)", $src );
+		$this->assertStringContainsString( 'oli-as-see-all', $src );
+		$this->assertStringContainsString( 'skipFocusOpen', $src );
+		$this->assertStringContainsString( 'clearSuggestions()', $src );
+		$this->assertStringContainsString( 'abortPending()', $src );
+	}
 }

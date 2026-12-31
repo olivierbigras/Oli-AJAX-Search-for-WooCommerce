@@ -14,5 +14,6 @@ package*.json
 .gitignore
 .distignore
 .gitattributes
+# Aucun fichier Markdown dans le ZIP livré (règle : aucun .md accessible sur les sites).
 *.md
 /.wordpress-org

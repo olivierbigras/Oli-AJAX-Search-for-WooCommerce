@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4
+
+- Clavier : quand le focus est sur un résultat ou sur le lien « Voir tous les produits » du pied fixe, Échap ferme le panneau comme depuis le champ (`hidden`, pied masqué, `aria-expanded=false`, `aria-activedescendant` retiré), remet le focus sur le champ, fait `preventDefault` et garde le texte. Le retour du focus dans le champ ne rouvre pas le panneau.
+- Sous `minChars` (3 par défaut) : dès l’événement `input`, la liste est fermée ou vidée et la requête en cours est annulée, pour que les anciens résultats ne restent pas affichés. Revenir dans le champ avec une valeur sous `minChars` ne rouvre pas les anciens résultats. Le cas `showRecent` avec champ vide reste inchangé.
+- Indicateur de chargement : la petite roue disparaît quand la requête est annulée, quand on descend sous `minChars`, quand le panneau se ferme et en cas d’erreur.
+- Paquet ZIP : aucun fichier `.md` n’est inclus (`CHANGELOG.md`, `README.md` et les autres). `readme.txt` reste dans le ZIP. Le CI échoue si un `.md` ou un `.txt` interne autre que `readme.txt` s’y trouve.
+
 ## 0.2.3
 
 - M28 : l’URL jolie des suggestions pointe vers `/oli-as/suggest/` (barre oblique finale) pour éviter une redirection 301. Chaque saisie reçoit un numéro croissant; les anciennes suggestions sont remplacées tout de suite par « Recherche en cours… » / « Searching… » dans une région `aria-live`; la requête précédente est annulée; une réponse n’est peinte que si elle correspond à la dernière saisie; Entrée n’ouvre plus un ancien résultat. Le debounce réseau est conservé.

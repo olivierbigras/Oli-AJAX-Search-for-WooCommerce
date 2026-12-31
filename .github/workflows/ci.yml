@@ -34,6 +34,25 @@ jobs:
       - name: Unit tests
         run: vendor/bin/phpunit --colors=always
 
+  js:
+    name: JS tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install jsdom
+        run: npm install --no-fund --no-audit --no-package-lock jsdom@24.1.3
+
+      - name: Frontend JS tests
+        run: |
+          node tests/js/highlight-xss.js
+          node tests/js/frontend-panel.js
+
   plugin-check:
     name: Plugin Check
     runs-on: ubuntu-latest
@@ -52,7 +71,7 @@ jobs:
   zip:
     name: Plugin ZIP
     runs-on: ubuntu-latest
-    needs: [qa, plugin-check]
+    needs: [qa, js, plugin-check]
     steps:
       - uses: actions/checkout@v4
 
@@ -63,6 +82,30 @@ jobs:
           cd dist
           md5sum oli-ajax-search.zip | tee oli-ajax-search.zip.md5
           sha256sum oli-ajax-search.zip | tee oli-ajax-search.zip.sha256
+          unzip -Z1 oli-ajax-search.zip | tee oli-ajax-search.zip.list
+
+      - name: Reject Markdown and internal text files in ZIP
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          zf = zipfile.ZipFile('dist/oli-ajax-search.zip')
+          names = zf.namelist()
+          bad = []
+          for name in names:
+              lower = name.lower()
+              if lower.endswith('.md'):
+                  bad.append(name)
+                  continue
+              if lower.endswith('.txt'):
+                  base = name.rstrip('/').split('/')[-1]
+                  if base != 'readme.txt':
+                      bad.append(name)
+          if bad:
+              raise SystemExit('Fichiers interdits dans le ZIP: ' + ', '.join(bad))
+          if not any(n.rstrip('/').endswith('readme.txt') for n in names):
+              raise SystemExit('readme.txt est absent du ZIP')
+          print('ZIP OK: aucun .md, aucun .txt interne autre que readme.txt')
+          PY
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
